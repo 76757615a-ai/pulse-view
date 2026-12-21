@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta name="pulse-snapshot" content="5b814ab0dd559133d8a93a6150563310da881e6330c637619e186fc668d06b3c">
-<meta charset="utf-8"><meta name="pulse-scope" content="beijing-today"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="pulse-scope" content="ranges-24h"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f5f6f8"><meta name="robots" content="noindex,nofollow">
 <title>ACCA演讲舆情</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiIiB4Mj0iLjg4IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzEzYWFmZiIvPjxzdG9wIG9mZnNldD0iLjk2IiBzdG9wLWNvbG9yPSIjMTY1MmZhIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTIiIGZpbGw9InVybCgjYikiLz48cGF0aCBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGQ9Ik04IDE5djNtNi05djE0bTYtMTl2MjRtNi0xOHYxMm02LTh2MyIvPjwvc3ZnPg0K"><style>*{box-sizing:border-box}
@@ -42,12 +42,17 @@ html{scroll-padding-top:92px}.top{height:65px}.tools{gap:6px}.heading{margin:28p
 @media(max-width:600px){.parts{grid-template-columns:repeat(3,1fr)}.counters{grid-template-columns:1fr;text-align:left}.counters>div{grid-template-columns:1fr 1.5fr 1fr}.counters small{text-align:right}.story .score{padding:5px 8px;gap:5px}.rules{gap:8px}.modelLink{font-size:.75rem}}
 
 
-#todayStamp{font-size:.9rem;color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}
+
 .noTrend,.awaiting{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--sub);font-size:.9rem}
 .noTrend{flex:1;min-height:160px;margin:16px 0 4px;border-radius:14px;background:linear-gradient(#f5f8fc,#fafbfd)}
 .noTrend svg,.awaiting svg{color:#7093bc}
 .awaiting{grid-column:1/-1;min-height:260px}
-@media(max-width:500px){#todayStamp{font-size:.79rem}.heading{flex-wrap:wrap}}
+@media(max-width:500px){.heading{flex-wrap:wrap}}
+
+.measure .spanRange{margin-left:auto;font-size:.82rem;color:var(--sub);font-variant-numeric:tabular-nums;letter-spacing:0;white-space:nowrap}
+.period:focus-within{outline:2px solid var(--blue);outline-offset:3px}
+@media(max-width:560px){.measure .spanRange{font-size:.75rem}.heading{flex-wrap:wrap}.heading .actions{flex:none}}
+@media(max-width:370px){.measure .spanRange{width:100%;margin:3px 0 0}}
 </style>
 
 </head><body>
@@ -58,7 +63,7 @@ html{scroll-padding-top:92px}.top{height:65px}.tools{gap:6px}.heading{margin:28p
 </div></header>
 <main class="wrap" id="home">
 <div class="heading"><h1>ACCA演讲舆情</h1>
-<div class="actions" id="todayStamp">今日</div></div>
+<div class="actions"><label class="period"><i data-ico="calendar"></i><select id="period" aria-label="统计时段" autocomplete="off"><option value="today">今天</option><option value="24h" selected>近 24 小时</option><option value="7d">近 7 天</option><option value="30d">近 30 天</option></select><i data-ico="down"></i></label></div></div>
 <div role="status" id="warn" hidden></div>
 <div id="content" class="grid"></div>
 <noscript>请开启 JavaScript 查看趋势和报道。</noscript>
@@ -434,13 +439,28 @@ function sources(){
  popup('来源分布',[...w.sources].sort((a,b)=>b.value-a.value).map((s,i)=>'<div class="distributionLine"><b>'+e(s.name)+'</b><span>'+fmt(s.value)+' 条 · '+(t?fmt(Math.round(s.value/t*1000)/10):0)+'%</span><div><i style="width:'+(t?100*s.value/t:0)+'%;background:'+colors[i%colors.length]+'"></i></div></div>').join('')||empty('暂无来源'))
 }
 const dialog=$('dialog'),empty=s=>'<p class="empty">'+s+'</p>'
-let data,view,region='',platform='',weight=true,clean,loading=false,limit=24
+let data,view,period='24h',region='',platform='',weight=true,clean,loading=false,limit=24
 const moment=s=>Date.parse(s)
 const dayMs=86400000,hourMs=3600000
 function beijingStart(now=Date.now()){
  return Math.floor((now+8*hourMs)/dayMs)*dayMs-8*hourMs
 }
-function roll(d,now=Date.now()){
+const ranges={today:'今天','24h':'近 24 小时','7d':'近 7 天','30d':'近 30 天'}
+function roll(d,now=Date.now(),key=period){
+ if(key!=='today'){
+  const w=d.windows[key],end=moment(d.updatedAt),n=w.values.length
+  const step=key==='24h'?hourMs:dayMs,start=end-n*step
+  const items=[],scores=Array(n).fill(0),highlights=new Map()
+  for(const r of d.reports){
+   const t=moment(r.publishedAt)
+   if(!(t>start&&t<=end))continue
+   const i=n-1-Math.floor((end-t)/step)
+   items.push(r);scores[i]+=r.score
+   if(r.score>=5&&(!highlights.has(i)||highlights.get(i).score<r.score))highlights.set(i,r)
+  }
+  const events=Array.from(highlights,([index,r])=>({index,title:r.kind+' · '+r.score+' 分 · '+r.title}))
+  return {key,start,end,fresh:true,items,labels:w.labels,values:w.values,sources:w.sources,scores:scores.map(x=>+x.toFixed(2)),events,undatedHour:0}
+ }
  const start=beijingStart(now),end=Math.min(moment(d.updatedAt),now)
  const fresh=end>=start,n=fresh?Math.max(1,Math.ceil((end-start)/hourMs)):0
  const values=Array(n).fill(0),scores=Array(n).fill(0),items=[],counts=new Map(),highlights=new Map()
@@ -460,15 +480,15 @@ function roll(d,now=Date.now()){
  }
  const events=Array.from(highlights,([index,r])=>({index,title:r.kind+' · '+r.score+' 分 · '+r.title}))
  const sources=Array.from(counts,([name,value])=>({name,value}))
- return {start,end,fresh,values,scores:scores.map(x=>+x.toFixed(2)),items,labels,sources,events,undatedHour}
+ return {key,start,end,fresh,values,scores:scores.map(x=>+x.toFixed(2)),items,labels,sources,events,undatedHour}
 }
 function chart(){
  const total=weight?sum(view.items.map(r=>r.score)):view.items.length
  const covered=view.items.filter(r=>Object.keys(r.detail.counts).length).length
  const untimed=view.undatedHour?'<span>'+view.undatedHour+' 篇仅计入总量</span>':''
  const blank=!view.items.length?'截至 '+view.labels.at(-1)+' 暂无收录':view.undatedHour===view.items.length?'暂无具体发布时间':''
- return '<article class="card trend" id="trends">'+head('今日趋势'+btn('info',ico('info',17),'info','加权规则'),seg('metric',{weighted:'加权热度',raw:'报道篇数'},weight?'weighted':'raw'))+
- '<div class="measure"><b>'+fmt(total)+'</b><span>'+(weight?'分':'篇')+'</span></div>'+
+ return '<article class="card trend" id="trends">'+head('热度趋势'+btn('info',ico('info',17),'info','加权规则'),seg('metric',{weighted:'加权热度',raw:'报道篇数'},weight?'weighted':'raw'))+
+ '<div class="measure"><b>'+fmt(total)+'</b><span>'+(weight?'分':'篇')+'</span><span class="spanRange">'+date(new Date(view.start).toISOString())+' – '+date(new Date(view.end).toISOString())+'</span></div>'+
  (blank?'<div class="noTrend">'+ico('clock',24)+blank+'</div>':'<div id="plot"></div>')+
  '<div class="rules"><span>收录 <b>'+view.items.length+' 篇</b></span><span>有传播数据 <b>'+covered+' 篇</b></span>'+untimed+btn('info','计分规则','modelLink')+'</div></article>'
 }
@@ -482,7 +502,7 @@ function media(){
  const items=view.items.filter(r=>(!region||r.region===region||(region==='hktw'&&['hkmo','tw'].includes(r.region)))&&(!platform||r.platform===platform))
  const filt=seg('area',{'':'全部',mainland:'大陆',hktw:'港澳台',overseas:'海外'},region)
  return '<article id="reports" class="card feed">'+head('媒体动态 <small>'+items.length+' 条</small>','<div class="selectors">'+filt+'<label class="selecttype"><select id="type" aria-label="媒体类型">'+Object.entries({'':'全部类型',...types}).map(([id,t])=>'<option value="'+id+'" '+(platform===id?'selected':'')+'>'+t+'</option>').join('')+'</select>'+ico('down',14)+'</label></div>')+
- (items.slice(0,limit).map(row).join('')||empty(view.items.length?'当前筛选下暂无收录':'今日暂无报道'))+(items.length>limit?btn('more','加载更多','more'):'')+'</article>'
+ (items.slice(0,limit).map(row).join('')||empty(view.items.length?'当前筛选下暂无收录':'所选时段暂无报道'))+(items.length>limit?btn('more','加载更多','more'):'')+'</article>'
 }
 function plot(){
  clean?.()
@@ -492,8 +512,7 @@ function plot(){
 function render(){
  if(!data)return
  view=roll(data)
- const day=new Date(view.start+8*hourMs)
- $('#todayStamp').textContent='今日 · '+(day.getUTCMonth()+1)+'月'+day.getUTCDate()+'日'
+ $('#period').value=period
  if(dialog.open)dialog.close()
  if(!view.fresh){
   clean?.();clean=undefined
@@ -519,7 +538,7 @@ function info(){
  '<h4>粉丝、浏览和互动</h4><p>采用边际递减曲线 H(x, k) = √x ÷ (√x + √k)。指标达到 k 时得到该项上限的一半。</p>'+
  '<ul class="formula"><li>浏览 V = 7 × H(浏览量, 50,000)</li><li>粉丝 F = 5 × H(粉丝数, 100,000) × (1 − V / 10)</li><li>互动 I = 10 × H(4 × 转发 + 2 × 评论 + 点赞, 500)</li></ul>'+
  '<p>浏览量越高，粉丝规模的额外贡献越小。未采集的指标不加分。相同链接计一次，同稿第 n 次转载乘以 0.55 ÷ √n。</p>'+
- '<h4>如何看趋势</h4><p>按北京时间从今日零点起统计。横轴标注各时段截止时间，每个点显示该时段新增报道的分值或篇数。仅有发布日期的报道计入当天总量和来源，曲线只统计有明确时刻的报道。分值衡量样本的传播强度，系数为初始设定，尚未用长期数据校准。数据截至 '+date(new Date(end).toISOString())+'。</p>')
+ '<h4>如何看趋势</h4><p>今天从北京时间零点起算。近 24 小时、7 天和 30 天以数据截止时刻向前滚动。横轴标注时段终点，今天和近 24 小时按小时统计，近 7 天和近 30 天按日统计。滚动时段沿用供稿时间分组。今天的分时曲线只纳入时间明确的报道。分值衡量样本的传播强度，系数为初始设定，尚未用长期数据校准。数据截至 '+date(new Date(end).toISOString())+'。</p>')
 }
 const counterNames={followers:'粉丝',views:'浏览',reposts:'转发',comments:'评论',likes:'点赞'}
 const originNames={counter:'供稿指标'}
@@ -550,6 +569,9 @@ document.addEventListener('click',ev=>{
  if(action==='sources')sources()
 })
 document.addEventListener('change',ev=>{
+ if(ev.target.id==='period'&&Object.hasOwn(ranges,ev.target.value)){
+  period=ev.target.value;limit=24;region=platform='';render()
+ }
  if(ev.target.id==='type'){platform=ev.target.value;limit=24;$('#reports').outerHTML=media()}
 })
 dialog.onclick=ev=>{if(ev.target===dialog)dialog.close()}
@@ -582,7 +604,7 @@ async function load(loud=false){
   }
   if(data&&moment(next.updatedAt)<moment(data.updatedAt))throw Error('Older snapshot')
   if(next.version!==3||next.model!=='M1'||!Array.isArray(next.reports)||!next.reports.every(r=>/^https?:\/\//i.test(r.url)&&Number.isFinite(r.score)&&r.score>0&&r.detail?.counts))throw Error()
-  const first=!data,changed=first||view?.start!==beijingStart()||JSON.stringify(data)!==JSON.stringify(next)
+  const first=!data,changed=first||(period==='today'&&view?.start!==beijingStart())||JSON.stringify(data)!==JSON.stringify(next)
   if(changed){
    const prev=data;data=next;try{render()}catch(err){data=prev;throw err}
    if(first&&['#reports','#sources','#trends'].includes(location.hash))$(location.hash)?.scrollIntoView()
@@ -598,7 +620,7 @@ async function load(loud=false){
 }
 load()
 function checkDay(){
- if(data&&view?.start!==beijingStart()){
+ if(data&&(period==='today'&&view?.start!==beijingStart())){
   region=platform='';limit=24;render()
  }
 }
