@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta name="pulse-snapshot" content="e4e093809c464aec7fa8f2e2b709e4d556fda3080052a2d96af5a4362301a7f9">
-<meta charset="utf-8"><meta name="pulse-scope" content="impact-hourly"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN"><head><meta name="pulse-snapshot" content="a54679421db8c8a606d8639aaeac90d50af714460e071956da9d331875671144">
+<meta charset="utf-8"><meta name="pulse-scope" content="period-comparison"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f5f6f8"><meta name="robots" content="noindex,nofollow">
 <title>ACCA演讲舆情</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiIiB4Mj0iLjg4IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzEzYWFmZiIvPjxzdG9wIG9mZnNldD0iLjk2IiBzdG9wLWNvbG9yPSIjMTY1MmZhIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTIiIGZpbGw9InVybCgjYikiLz48cGF0aCBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGQ9Ik04IDE5djNtNi05djE0bTYtMTl2MjRtNi0xOHYxMm02LTh2MyIvPjwvc3ZnPg0K"><style>*{box-sizing:border-box}
@@ -60,6 +60,18 @@ html{scroll-padding-top:92px}.top{height:65px}.tools{gap:6px}.heading{margin:28p
 .socialHour{padding:14px 0;border-bottom:1px solid #e1e7ef;font-variant-numeric:tabular-nums}
 .socialHour>div{display:flex;justify-content:space-between;gap:12px;font-size:.83rem;color:var(--sub);margin:5px 0}
 @media(max-width:540px){.surge{padding:12px;gap:8px;font-size:.86rem;flex-wrap:wrap}.surge div{flex:1;min-width:75%}.surge p{font-size:.76rem}}
+
+.compareRow,.currentPeriod,.pastPeriod{display:flex;align-items:center;gap:8px}
+.compareRow,.pastPeriod{color:var(--sub);font-variant-numeric:tabular-nums;font-size:.8rem;line-height:1.5}
+.compareRow{justify-content:space-between;margin-top:11px;flex-wrap:wrap;gap:6px}
+.currentPeriod:before,.pastPeriod:before{content:"";display:inline-block;width:18px;border-top:2px solid #0878ff;flex:none}
+.pastPeriod:before{border-top:2px dashed #859ab6}
+.pastPeriod{margin-top:4px}
+.compareRow #compare{font-size:.8rem;gap:6px;margin-left:auto}
+.measure{flex-wrap:wrap}.measure strong{white-space:nowrap}
+.trend #plot{margin-top:12px}
+@media(max-width:540px){.compareRow,.pastPeriod,.compareRow #compare{font-size:.73rem}.currentPeriod,.pastPeriod{gap:5px}.currentPeriod:before,.pastPeriod:before{width:13px}.compareRow #compare i{width:28px;height:18px;padding:2px}.compareRow #compare[aria-pressed=true] i:before{transform:translateX(10px)}}
+@media(max-width:390px){.compareRow #compare{order:-1;margin:0}.compareRow{flex-direction:column;align-items:flex-start}}
 </style>
 
 </head><body>
@@ -70,7 +82,7 @@ html{scroll-padding-top:92px}.top{height:65px}.tools{gap:6px}.heading{margin:28p
 </div></header>
 <main class="wrap" id="home">
 <div class="heading"><h1>ACCA演讲舆情</h1>
-<div class="actions"><label class="period"><i data-ico="calendar"></i><select id="period" aria-label="统计时段" autocomplete="off"><option value="today">今天</option><option value="24h" selected>近 24 小时</option><option value="7d">近 7 天</option><option value="30d">近 30 天</option></select><i data-ico="down"></i></label></div></div>
+<div class="actions"><label class="period"><i data-ico="calendar"></i><select id="period" aria-label="统计时段" autocomplete="off"><option value="today">今天</option><option value="24h" selected>近 24 小时</option><option value="3d">近 3 天</option><option value="7d">近 7 天</option></select><i data-ico="down"></i></label></div></div>
 <div role="status" id="warn" hidden></div>
 <div id="content" class="grid"></div>
 <noscript>请开启 JavaScript 查看趋势和报道。</noscript>
@@ -78,7 +90,7 @@ html{scroll-padding-top:92px}.top{height:65px}.tools{gap:6px}.heading{margin:28p
 </main>
 <dialog aria-labelledby="dlgTitle"><div id="inner"></div></dialog>
 <div id="notice" role="status"></div>
-<script id="snapshot" type="application/json">{"version":3,"model":"M1","subject":"ACCA演讲舆情","updatedAt":"2026-12-22T01:00:00+08:00","writtenAt":"2026-12-21T17:45:00.516Z","reports":[{"id":"r-backchina-1222","title":"清华教授演讲充满“大实话” 中国热传（倍可亲转载明报）","source":"倍可亲（转载明报）","platform":"web","region":"overseas","publishedAt":"2026-12-22T00:20:00+08:00","url":"https://www.backchina.com/news/2026/12/22/1062490.html","score":1.01,"kind":"转载","detail":{"tier":"unrated","power":0,"counts":{"comments":9},"basis":{"comments":"counter"},"observedAt":"2026-12-21T17:10:00.000Z","activity":18,"parts":{"authority":0,"audience":0,"exposure":0,"engagement":1.59},"replica":2,"discount":0.388909}},{"id":"r-tmcnet-1220","title":"China's Tech Ambitions Could Shift Risk to Household Savers","source":"TMCnet Insight（Rich Tehrani）","platform":"web","region":"overseas","publishedAt":"2026-12-21T11:22:30+08:00","url":"https://insight.tmcnet.com/insight/chinas-tech-ambitions-could-shift-risk-to-household-savers-8d0a9d","score":7.86,"kind":"编辑媒体","detail":{"tier":"industry","power":70,"counts":{},"basis":{},"observedAt":null,"activity":0,"parts":{"authority":6.86,"audience":0,"exposure":0,"engagement":0},"replica":0,"discount":1}},{"id":"r-creaders-1221","title":"清华教授演讲充满“大实话” 中国热传（万维读者转载明报专栏）","source":"万维读者（转载明报）","platform":"web","region":"overseas","publishedAt":"2026-12-21T07:49:00+08:00","url":"https://m.creaders.net/news/page/1431763","score":2.88,"kind":"转载","detail":{"tier":"regional","power":55,"counts":{},"basis":{},"observedAt":null,"activity":0,"parts":{"authority":4.24,"audience":0,"exposure":0,"engagement":0},"replica":1,"discount":0.55}},{"id":"r-mingpao-1221","title":"中国透视：地产不死 科技不活（明报专栏）","source":"明报（刘实）","platform":"press","region":"hkmo","publishedAt":"2026-12-21T00:00:00+08:00","url":"https://life.mingpao.com/general/article?issue=20261221&nodeid=1797788987810","precision":"day","score":12.85,"kind":"权威媒体","detail":{"tier":"major","power":92,"counts":{},"basis":{},"observedAt":null,"activity":0,"parts":{"authority":11.85,"audience":0,"exposure":0,"engagement":0},"replica":0,"discount":1}},{"id":"r-longbridge-1219","title":"放弃暴富幻想！清华大学靳卫萍：当下A股难有大牛市（长桥转新浪财经头条）","source":"长桥 Longbridge（转新浪财经头条）","platform":"web","region":"mainland","publishedAt":"2026-12-19T13:34:00+08:00","url":"https://longbridge.com/zh-CN/news/309271701","score":4.32,"kind":"转载","detail":{"tier":"industry","power":70,"counts":{},"basis":{},"observedAt":null,"activity":0,"parts":{"authority":6.86,"audience":0,"exposure":0,"engagement":0},"replica":1,"discount":0.55}},{"id":"r-x-livermoer-1218","title":"@livermoerR：清华大学靳卫萍教授的演讲关于投资的部分（附657秒视频）","source":"X（@livermoerR）","platform":"social","region":"overseas","publishedAt":"2026-12-18T15:54:40+08:00","url":"https://x.com/livermoerR/status/2133833308857684374","score":11.2,"kind":"个人账号","detail":{"tier":"individual","power":0,"counts":{"followers":13193,"views":49288,"reposts":125,"comments":13,"likes":460},"basis":{"followers":"counter","views":"counter","reposts":"counter","comments":"counter","likes":"counter"},"observedAt":"2026-12-21T17:15:00.000Z","activity":986,"parts":{"authority":0,"audience":0.87,"exposure":3.49,"engagement":5.84},"replica":0,"discount":1}},{"id":"r-creaders-1218","title":"29万亿拖欠账款、五中全会……清华教授演讲热传（万维读者）","source":"万维读者","platform":"web","region":"overseas","publishedAt":"2026-12-18T08:22:35+08:00","url":"https://news.creaders.net/china/2026/12/18/3079262.html","score":2.04,"kind":"转载","detail":{"tier":"regional","power":55,"counts":{},"basis":{},"observedAt":null,"activity":0,"parts":{"authority":4.24,"audience":0,"exposure":0,"engagement":0},"replica":2,"discount":0.388909}},{"id":"r-x-zq-1217","title":"@zq19871127：她 B 站有账号的，经常发她自己上课的视频","source":"X（@zq19871127）","platform":"social","region":"overseas","publishedAt":"2026-12-18T07:46:57+08:00","url":"https://x.com/zq19871127/status/2133710572764217515","score":5.38,"kind":"个人账号","detail":{"tier":"individual","power":0,"counts":{"followers":37,"views":20164,"reposts":0,"comments":1,"likes":16},"basis":{"followers":"counter","views":"counter","reposts":"counter","comments":"counter","likes":"counter"},"observedAt":"2026-12-21T17:15:00.000Z","activity":18,"parts":{"authority":0,"audience":0.07,"exposure":2.72,"engagement":1.59},"replica":0,"discount":1}},{"id":"r-westca-1218","title":"29万亿拖欠账款、五中全会……清华教授演讲热传（温哥华天空转载）","source":"温哥华天空","platform":"web","region":"overseas","publishedAt":"2026-12-18T00:00:00+08:00","url":"https://www.westca.com/News/article/sid=1270973/lang=schinese.html","precision":"day","score":1.24,"kind":"转载","detail":{"tier":"aggregator","power":30,"counts":{},"basis":{},"observedAt":null,"activity":0,"parts":{"authority":1.26,"audience":0,"exposure":0,"engagement":0},"replica":1,"discount":0.55}},{"id":"r-x-falali-1217","title":"@falali2015推荐帖：主讲人靳卫萍教授是清华大学社科院副院长","source":"X（@falali2015）","platform":"social","region":"overseas","publishedAt":"2026-12-17T19:40:54+08:00","url":"https://x.com/falali2015/status/2133527856349319484","score":15.76,"kind":"个人账号","detail":{"tier":"individual","power":0,"counts":{"followers":28430,"views":1254962,"reposts":1234,"comments":129,"likes":5129},"basis":{"followers":"counter","views":"counter","reposts":"counter","comments":"counter","likes":"counter"},"observedAt":"2026-12-21T17:15:00.000Z","activity":10323,"parts":{"authority":0,"audience":0.72,"exposure":5.84,"engagement":8.2},"replica":0,"discount":1}},{"id":"r-youtube-1213","title":"YouTube第三方频道转载：靳卫萍演讲完整视频","source":"YouTube（第三方频道）","platform":"video","region":"overseas","publishedAt":"2026-12-14T10:22:26+08:00","url":"https://www.youtube.com/watch?v=IEwOJB9YTfQ","score":2.49,"kind":"转载","detail":{"tier":"individual","power":0,"counts":{"views":51244},"basis":{"views":"counter"},"observedAt":"2026-12-21T17:17:00.000Z","activity":0,"parts":{"authority":0,"audience":0,"exposure":3.52,"engagement":0},"replica":1,"discount":0.55}},{"id":"r-bastille-1207","title":"ACCA粤港澳大湾区首席财务官峰会深圳举行（活动报道）","source":"巴士的报","platform":"press","region":"hkmo","publishedAt":"2026-12-07T20:05:00+08:00","url":"https://www.bastillepost.com/hongkong/article/17344299-acca%e7%b2%b5%e6%b8%af%e6%be%b3%e5%a4%a7%e7%81%a3%e5%8d%80%e9%a6%96%e5%b8%ad%e8%b2%a1%e5%8b%99%e5%ae%98%e5%b3%b0%e6%9c%83%e6%b7%b1%e5%9c%b3%e8%88%89%e8%a1%8c-%e6%8e%a2%e8%a8%8eai%e6%99%82%e4%bb%a3","score":5.24,"kind":"编辑媒体","detail":{"tier":"regional","power":55,"counts":{},"basis":{},"observedAt":null,"activity":0,"parts":{"authority":4.24,"audience":0,"exposure":0,"engagement":0},"replica":0,"discount":1}}],"windows":{"24h":{"values":[0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1],"previous":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0],"labels":["02:00","03:00","04:00","05:00","06:00","07:00","08:00","09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00","20:00","21:00","22:00","23:00","00:00","01:00"],"sources":[{"name":"海外中文聚合","value":2},{"name":"英文行业评论","value":1}]},"7d":{"values":[0,0,2,3,1,1,3],"previous":[0,0,0,0,0,0,1],"labels":["12/16","12/17","12/18","12/19","12/20","12/21","12/22"],"sources":[{"name":"海外中文聚合","value":4},{"name":"X 平台","value":3},{"name":"大陆财经平台","value":1},{"name":"香港媒体","value":1},{"name":"英文行业评论","value":1}]},"30d":{"values":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,2,3,1,1,3],"previous":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"labels":["11/23","11/24","11/25","11/26","11/27","11/28","11/29","11/30","12/1","12/2","12/3","12/4","12/5","12/6","12/7","12/8","12/9","12/10","12/11","12/12","12/13","12/14","12/15","12/16","12/17","12/18","12/19","12/20","12/21","12/22"],"sources":[{"name":"海外中文聚合","value":4},{"name":"X 平台","value":3},{"name":"香港媒体","value":2},{"name":"YouTube 转载","value":1},{"name":"大陆财经平台","value":1},{"name":"英文行业评论","value":1}]}},"selection":"impact-1","socialHourly":[{"end":"2026-12-14T03:00:00.000Z","platform":"YouTube","posts":1,"authors":1,"coverage":"partial"},{"end":"2026-12-17T12:00:00.000Z","platform":"X","posts":1,"authors":1,"coverage":"partial"},{"end":"2026-12-18T00:00:00.000Z","platform":"X","posts":1,"authors":1,"coverage":"partial"},{"end":"2026-12-18T08:00:00.000Z","platform":"X","posts":1,"authors":1,"coverage":"partial"},{"end":"2026-12-18T10:00:00.000Z","platform":"YouTube","posts":1,"authors":1,"coverage":"partial"},{"end":"2026-12-18T16:00:00.000Z","platform":"YouTube","posts":1,"authors":1,"coverage":"partial"},{"end":"2026-12-19T06:00:00.000Z","platform":"长桥","posts":1,"authors":1,"coverage":"partial"},{"end":"2026-12-19T14:00:00.000Z","platform":"搜狐号","posts":1,"authors":1,"coverage":"partial"},{"end":"2026-12-19T14:00:00.000Z","platform":"网易号","posts":1,"authors":1,"coverage":"partial"},{"end":"2026-12-19T16:00:00.000Z","platform":"雪球","posts":1,"authors":1,"coverage":"partial"},{"end":"2026-12-20T00:00:00.000Z","platform":"新浪股吧","posts":1,"authors":null,"coverage":"partial"},{"end":"2026-12-20T09:00:00.000Z","platform":"新浪","posts":1,"authors":1,"coverage":"partial"},{"end":"2026-12-20T09:00:00.000Z","platform":"爱股票","posts":1,"authors":1,"coverage":"partial"},{"end":"2026-12-20T10:00:00.000Z","platform":"雪球","posts":1,"authors":1,"coverage":"partial"}]}</script>
+<script id="snapshot" type="application/json">{"version":3,"model":"M1","subject":"ACCA演讲舆情","updatedAt":"2026-12-22T01:00:00+08:00","writtenAt":"2026-12-21T17:45:00.516Z","reports":[{"id":"r-backchina-1222","title":"清华教授演讲充满“大实话” 中国热传（倍可亲转载明报）","source":"倍可亲（转载明报）","platform":"web","region":"overseas","publishedAt":"2026-12-22T00:20:00+08:00","url":"https://www.backchina.com/news/2026/12/22/1062490.html","score":1.01,"kind":"转载","detail":{"tier":"unrated","power":0,"counts":{"comments":9},"basis":{"comments":"counter"},"observedAt":"2026-12-21T17:10:00.000Z","activity":18,"parts":{"authority":0,"audience":0,"exposure":0,"engagement":1.59},"replica":2,"discount":0.388909}},{"id":"r-tmcnet-1220","title":"China's Tech Ambitions Could Shift Risk to Household Savers","source":"TMCnet Insight（Rich Tehrani）","platform":"web","region":"overseas","publishedAt":"2026-12-21T11:22:30+08:00","url":"https://insight.tmcnet.com/insight/chinas-tech-ambitions-could-shift-risk-to-household-savers-8d0a9d","score":7.86,"kind":"编辑媒体","detail":{"tier":"industry","power":70,"counts":{},"basis":{},"observedAt":null,"activity":0,"parts":{"authority":6.86,"audience":0,"exposure":0,"engagement":0},"replica":0,"discount":1}},{"id":"r-creaders-1221","title":"清华教授演讲充满“大实话” 中国热传（万维读者转载明报专栏）","source":"万维读者（转载明报）","platform":"web","region":"overseas","publishedAt":"2026-12-21T07:49:00+08:00","url":"https://m.creaders.net/news/page/1431763","score":2.88,"kind":"转载","detail":{"tier":"regional","power":55,"counts":{},"basis":{},"observedAt":null,"activity":0,"parts":{"authority":4.24,"audience":0,"exposure":0,"engagement":0},"replica":1,"discount":0.55}},{"id":"r-mingpao-1221","title":"中国透视：地产不死 科技不活（明报专栏）","source":"明报（刘实）","platform":"press","region":"hkmo","publishedAt":"2026-12-21T00:00:00+08:00","url":"https://life.mingpao.com/general/article?issue=20261221&nodeid=1797788987810","precision":"day","score":12.85,"kind":"权威媒体","detail":{"tier":"major","power":92,"counts":{},"basis":{},"observedAt":null,"activity":0,"parts":{"authority":11.85,"audience":0,"exposure":0,"engagement":0},"replica":0,"discount":1}},{"id":"r-longbridge-1219","title":"放弃暴富幻想！清华大学靳卫萍：当下A股难有大牛市（长桥转新浪财经头条）","source":"长桥 Longbridge（转新浪财经头条）","platform":"web","region":"mainland","publishedAt":"2026-12-19T13:34:00+08:00","url":"https://longbridge.com/zh-CN/news/309271701","score":4.32,"kind":"转载","detail":{"tier":"industry","power":70,"counts":{},"basis":{},"observedAt":null,"activity":0,"parts":{"authority":6.86,"audience":0,"exposure":0,"engagement":0},"replica":1,"discount":0.55}},{"id":"r-x-livermoer-1218","title":"@livermoerR：清华大学靳卫萍教授的演讲关于投资的部分（附657秒视频）","source":"X（@livermoerR）","platform":"social","region":"overseas","publishedAt":"2026-12-18T15:54:40+08:00","url":"https://x.com/livermoerR/status/2133833308857684374","score":11.2,"kind":"个人账号","detail":{"tier":"individual","power":0,"counts":{"followers":13193,"views":49288,"reposts":125,"comments":13,"likes":460},"basis":{"followers":"counter","views":"counter","reposts":"counter","comments":"counter","likes":"counter"},"observedAt":"2026-12-21T17:15:00.000Z","activity":986,"parts":{"authority":0,"audience":0.87,"exposure":3.49,"engagement":5.84},"replica":0,"discount":1}},{"id":"r-creaders-1218","title":"29万亿拖欠账款、五中全会……清华教授演讲热传（万维读者）","source":"万维读者","platform":"web","region":"overseas","publishedAt":"2026-12-18T08:22:35+08:00","url":"https://news.creaders.net/china/2026/12/18/3079262.html","score":2.04,"kind":"转载","detail":{"tier":"regional","power":55,"counts":{},"basis":{},"observedAt":null,"activity":0,"parts":{"authority":4.24,"audience":0,"exposure":0,"engagement":0},"replica":2,"discount":0.388909}},{"id":"r-x-zq-1217","title":"@zq19871127：她 B 站有账号的，经常发她自己上课的视频","source":"X（@zq19871127）","platform":"social","region":"overseas","publishedAt":"2026-12-18T07:46:57+08:00","url":"https://x.com/zq19871127/status/2133710572764217515","score":5.38,"kind":"个人账号","detail":{"tier":"individual","power":0,"counts":{"followers":37,"views":20164,"reposts":0,"comments":1,"likes":16},"basis":{"followers":"counter","views":"counter","reposts":"counter","comments":"counter","likes":"counter"},"observedAt":"2026-12-21T17:15:00.000Z","activity":18,"parts":{"authority":0,"audience":0.07,"exposure":2.72,"engagement":1.59},"replica":0,"discount":1}},{"id":"r-westca-1218","title":"29万亿拖欠账款、五中全会……清华教授演讲热传（温哥华天空转载）","source":"温哥华天空","platform":"web","region":"overseas","publishedAt":"2026-12-18T00:00:00+08:00","url":"https://www.westca.com/News/article/sid=1270973/lang=schinese.html","precision":"day","score":1.24,"kind":"转载","detail":{"tier":"aggregator","power":30,"counts":{},"basis":{},"observedAt":null,"activity":0,"parts":{"authority":1.26,"audience":0,"exposure":0,"engagement":0},"replica":1,"discount":0.55}},{"id":"r-x-falali-1217","title":"@falali2015推荐帖：主讲人靳卫萍教授是清华大学社科院副院长","source":"X（@falali2015）","platform":"social","region":"overseas","publishedAt":"2026-12-17T19:40:54+08:00","url":"https://x.com/falali2015/status/2133527856349319484","score":15.76,"kind":"个人账号","detail":{"tier":"individual","power":0,"counts":{"followers":28430,"views":1254962,"reposts":1234,"comments":129,"likes":5129},"basis":{"followers":"counter","views":"counter","reposts":"counter","comments":"counter","likes":"counter"},"observedAt":"2026-12-21T17:15:00.000Z","activity":10323,"parts":{"authority":0,"audience":0.72,"exposure":5.84,"engagement":8.2},"replica":0,"discount":1}},{"id":"r-youtube-1213","title":"YouTube第三方频道转载：靳卫萍演讲完整视频","source":"YouTube（第三方频道）","platform":"video","region":"overseas","publishedAt":"2026-12-14T10:22:26+08:00","url":"https://www.youtube.com/watch?v=IEwOJB9YTfQ","score":2.49,"kind":"转载","detail":{"tier":"individual","power":0,"counts":{"views":51244},"basis":{"views":"counter"},"observedAt":"2026-12-21T17:17:00.000Z","activity":0,"parts":{"authority":0,"audience":0,"exposure":3.52,"engagement":0},"replica":1,"discount":0.55}},{"id":"r-bastille-1207","title":"ACCA粤港澳大湾区首席财务官峰会深圳举行（活动报道）","source":"巴士的报","platform":"press","region":"hkmo","publishedAt":"2026-12-07T20:05:00+08:00","url":"https://www.bastillepost.com/hongkong/article/17344299-acca%e7%b2%b5%e6%b8%af%e6%be%b3%e5%a4%a7%e7%81%a3%e5%8d%80%e9%a6%96%e5%b8%ad%e8%b2%a1%e5%8b%99%e5%ae%98%e5%b3%b0%e6%9c%83%e6%b7%b1%e5%9c%b3%e8%88%89%e8%a1%8c-%e6%8e%a2%e8%a8%8eai%e6%99%82%e4%bb%a3","score":5.24,"kind":"编辑媒体","detail":{"tier":"regional","power":55,"counts":{},"basis":{},"observedAt":null,"activity":0,"parts":{"authority":4.24,"audience":0,"exposure":0,"engagement":0},"replica":0,"discount":1}}],"windows":{"24h":{"values":[0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1],"previous":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0],"labels":["02:00","03:00","04:00","05:00","06:00","07:00","08:00","09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00","20:00","21:00","22:00","23:00","00:00","01:00"],"sources":[{"name":"海外中文聚合","value":2},{"name":"英文行业评论","value":1}]},"7d":{"values":[0,0,2,3,1,1,3],"previous":[0,0,0,0,0,0,1],"labels":["12/16","12/17","12/18","12/19","12/20","12/21","12/22"],"sources":[{"name":"海外中文聚合","value":4},{"name":"X 平台","value":3},{"name":"大陆财经平台","value":1},{"name":"香港媒体","value":1},{"name":"英文行业评论","value":1}]},"3d":{"values":[1,1,3],"previous":[0,2,3],"labels":["12/20","12/21","12/22"],"sources":[{"name":"海外中文聚合","value":2},{"name":"大陆财经平台","value":1},{"name":"香港媒体","value":1},{"name":"英文行业评论","value":1}]},"30d":{"values":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,2,3,1,1,3],"previous":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"labels":["11/23","11/24","11/25","11/26","11/27","11/28","11/29","11/30","12/1","12/2","12/3","12/4","12/5","12/6","12/7","12/8","12/9","12/10","12/11","12/12","12/13","12/14","12/15","12/16","12/17","12/18","12/19","12/20","12/21","12/22"],"sources":[{"name":"海外中文聚合","value":4},{"name":"X 平台","value":3},{"name":"香港媒体","value":2},{"name":"YouTube 转载","value":1},{"name":"大陆财经平台","value":1},{"name":"英文行业评论","value":1}]}},"selection":"impact-1","socialHourly":[{"end":"2026-12-14T03:00:00.000Z","platform":"YouTube","posts":1,"authors":1,"coverage":"partial"},{"end":"2026-12-17T12:00:00.000Z","platform":"X","posts":1,"authors":1,"coverage":"partial"},{"end":"2026-12-18T00:00:00.000Z","platform":"X","posts":1,"authors":1,"coverage":"partial"},{"end":"2026-12-18T08:00:00.000Z","platform":"X","posts":1,"authors":1,"coverage":"partial"},{"end":"2026-12-18T10:00:00.000Z","platform":"YouTube","posts":1,"authors":1,"coverage":"partial"},{"end":"2026-12-18T16:00:00.000Z","platform":"YouTube","posts":1,"authors":1,"coverage":"partial"},{"end":"2026-12-19T06:00:00.000Z","platform":"长桥","posts":1,"authors":1,"coverage":"partial"},{"end":"2026-12-19T14:00:00.000Z","platform":"搜狐号","posts":1,"authors":1,"coverage":"partial"},{"end":"2026-12-19T14:00:00.000Z","platform":"网易号","posts":1,"authors":1,"coverage":"partial"},{"end":"2026-12-19T16:00:00.000Z","platform":"雪球","posts":1,"authors":1,"coverage":"partial"},{"end":"2026-12-20T00:00:00.000Z","platform":"新浪股吧","posts":1,"authors":null,"coverage":"partial"},{"end":"2026-12-20T09:00:00.000Z","platform":"新浪","posts":1,"authors":1,"coverage":"partial"},{"end":"2026-12-20T09:00:00.000Z","platform":"爱股票","posts":1,"authors":1,"coverage":"partial"},{"end":"2026-12-20T10:00:00.000Z","platform":"雪球","posts":1,"authors":1,"coverage":"partial"}]}</script>
 <script>(function () {
   'use strict';
 
@@ -156,9 +168,10 @@ html{scroll-padding-top:92px}.top{height:65px}.tools{gap:6px}.heading{margin:28p
     return selected.map(i => labels[i]);
   }
 
-  window.drawTrend = function drawTrend(el, { values = [], labels = [], events = [] }) {
+  window.drawTrend = function drawTrend(el, { values = [], labels = [], previous = [], compare = false, previousLabels = [], events = [] }) {
     instances.get(el)?.();
     const last = values.length - 1;
+    const showPrevious = compare && previous.length === values.length;
     const names = values.map((_, i) => String(labels[i] ?? i + 1));
     const notes = new Map();
     for (const { index, title } of events) {
@@ -184,7 +197,7 @@ html{scroll-padding-top:92px}.top{height:65px}.tools{gap:6px}.heading{margin:28p
     });
     tip.setAttribute('aria-hidden', 'true');
     const stamp = div(tip, {
-      color: '#5b708a', fontWeight: '500', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'
+      color: '#5b708a', fontWeight: '500', whiteSpace: 'normal', overflow: 'hidden', textOverflow: 'ellipsis'
     });
     function tipRow(name, color) {
       const row = div(tip, { display: 'flex', alignItems: 'center', gap: '7px', marginTop: '4px' });
@@ -192,19 +205,20 @@ html{scroll-padding-top:92px}.top{height:65px}.tools{gap:6px}.heading{margin:28p
       div(row, { color: '#536982', flex: '1' }, name);
       return div(row, { fontWeight: '650', fontSize: '14px', marginLeft: '9px' });
     }
-    const current = tipRow('该时段', blue);
+    const current = tipRow('本期', blue);
+    const past = showPrevious && tipRow('同期', '#aabbd2');
     const note = div(tip, {
       color: '#344d6b', marginTop: '7px', paddingTop: '7px', borderTop: '1px solid #eef2f8',
       WebkitLineClamp: '3', WebkitBoxOrient: 'vertical', overflow: 'hidden'
     });
-    let width, height, x0, x1, points, marker, guide;
+    let width, height, x0, x1, points, marker, guide, oldMarker;
     let active = last, visible = false, disposed = false;
 
     function describe(i) {
       host.setAttribute('aria-valuenow', i + 1);
       host.setAttribute('aria-valuetext', [
-        names[i], '该时段 ' + format.format(values[i]),
-        notes.get(i)
+        names[i], '本期 ' + format.format(values[i]),
+        showPrevious && '同期 ' + format.format(previous[i]), notes.get(i)
       ].filter(Boolean).join('，'));
     }
 
@@ -218,8 +232,10 @@ html{scroll-padding-top:92px}.top{height:65px}.tools{gap:6px}.heading{margin:28p
       guide.setAttribute('visibility', 'visible');
       guide.setAttribute('transform', 'translate(' + p.x + ',0)');
       marker.setAttribute('cy', p.y);
-      stamp.textContent = names[i];
+      if (oldMarker) oldMarker.setAttribute('cy', p.oldY);
+      stamp.textContent = showPrevious && previousLabels[i] ? names[i]+' / '+previousLabels[i] : names[i];
       current.textContent = format.format(values[i]);
+      if (past) past.textContent = format.format(previous[i]);
       note.style.display = notes.has(i) ? '-webkit-box' : 'none';
       note.textContent = notes.get(i) || '';
       Object.assign(tip.style, {
@@ -260,7 +276,7 @@ html{scroll-padding-top:92px}.top{height:65px}.tools{gap:6px}.heading{margin:28p
         svg(chart, 'text', { ...text, x: width / 2, y: height / 2, 'text-anchor': 'middle' }, '暂无数据');
         return;
       }
-      const series = values;
+      const series = showPrevious ? values.concat(previous) : values;
       const marks = ticks(series.reduce((a, b) => Math.max(a, b), 0), series.every(Number.isInteger));
       const top = 13, bottom = height - (compact ? 29 : 32);
       const y = v => bottom - (bottom - top) * (v / marks[marks.length - 1]);
@@ -268,7 +284,7 @@ html{scroll-padding-top:92px}.top{height:65px}.tools{gap:6px}.heading{margin:28p
       x0 = Math.max(26, ...yText.map(s => Math.ceil(s.length * fontSize * 0.65) + 14));
       x1 = width - 13;
       const x = i => last ? x0 + i * (x1 - x0) / last : (x0 + x1) / 2;
-      points = values.map((v, i) => ({ x: x(i), y: y(v) }));
+      points = values.map((v, i) => ({ x: x(i), y: y(v), oldY: showPrevious ? y(previous[i]) : 0 }));
       const defs = svg(chart, 'defs', {});
       const fill = svg(defs, 'linearGradient', {
         id: id + '-area', gradientUnits: 'userSpaceOnUse', x1: 0, x2: 0, y1: top, y2: bottom
@@ -306,6 +322,13 @@ html{scroll-padding-top:92px}.top{height:65px}.tools{gap:6px}.heading{margin:28p
           d: path + ' L' + x1 + ',' + bottom + ' H' + x0 + ' Z', fill: 'url(#' + id + '-area)'
         });
       }
+      if (showPrevious) {
+        if (!last) svg(chart, 'circle', { cx: x(0), cy: points[0].oldY, r: 4, fill: '#859ab6' });
+        svg(chart, 'path', {
+          ...line, d: curve(points.map(p => ({ x: p.x, y: p.oldY }))),
+          stroke: '#859ab6', 'stroke-width': 2, 'stroke-dasharray': '5 5'
+        });
+      }
       svg(chart, 'path', { ...line, d: path, stroke: blue, 'stroke-width': 3 });
       for (const i of notes.keys()) {
         if (i !== last) svg(chart, 'circle', {
@@ -317,6 +340,7 @@ html{scroll-padding-top:92px}.top{height:65px}.tools{gap:6px}.heading{margin:28p
       svg(chart, 'circle', { ...end, r: 5.4, fill: blue, stroke: '#fff', 'stroke-width': 2.2 });
       guide = svg(chart, 'g', { visibility: 'hidden' });
       svg(guide, 'line', { x1: 0, x2: 0, y1: top, y2: bottom, stroke: '#83b9fa', 'stroke-dasharray': '3 3' });
+      if (showPrevious) oldMarker = svg(guide, 'circle', { r: 4, fill: '#859ab6', stroke: '#fff', 'stroke-width': 1.5 });
       marker = svg(guide, 'circle', { r: 5.4, fill: blue, stroke: '#fff', 'stroke-width': 2.2 });
       if (visible) highlight(active, true);
     }
@@ -446,16 +470,34 @@ function sources(){
  popup('来源分布',[...w.sources].sort((a,b)=>b.value-a.value).map((s,i)=>'<div class="distributionLine"><b>'+e(s.name)+'</b><span>'+fmt(s.value)+' 条 · '+(t?fmt(Math.round(s.value/t*1000)/10):0)+'%</span><div><i style="width:'+(t?100*s.value/t:0)+'%;background:'+colors[i%colors.length]+'"></i></div></div>').join('')||empty('暂无来源'))
 }
 const dialog=$('dialog'),empty=s=>'<p class="empty">'+s+'</p>'
-let data,view,period='24h',region='',platform='',weight=true,clean,loading=false,limit=24
+let data,view,period='24h',region='',platform='',weight=true,compare=true,clean,loading=false,limit=24
 const moment=s=>Date.parse(s)
 const dayMs=86400000,hourMs=3600000
 function beijingStart(now=Date.now()){
  return Math.floor((now+8*hourMs)/dayMs)*dayMs-8*hourMs
 }
-const ranges={today:'今天','24h':'近 24 小时','7d':'近 7 天','30d':'近 30 天'}
+const ranges={today:'今天','24h':'近 24 小时','3d':'近 3 天','7d':'近 7 天'}
 function roll(d,now=Date.now(),key=period){
+ const current=currentRange(d,now,key)
+ const {start,end,labels}=current
+ const n=labels.length,previous=Array(n).fill(0),oldScores=Array(n).fill(0)
+ const today=key==='today',step=today||key==='24h'?hourMs:dayMs
+ const offset=today?dayMs:end-start,priorStart=start-offset,priorEnd=end-offset
+ const stamp=t=>date(new Date(t).toISOString())
+ const previousLabels=labels.map((_,i)=>stamp(Math.min(priorEnd,priorStart+(i+1)*step)))
+ if(current.fresh)for(const r of d.reports){
+  const t=moment(r.publishedAt)
+  if(!Number.isFinite(t)||t>priorEnd||(today?t<priorStart:t<=priorStart))continue
+  if(today&&r.precision)continue
+  const i=today?Math.max(0,Math.ceil((t-priorStart)/hourMs)-1):n-1-Math.floor((priorEnd-t)/step)
+  previous[i]++;oldScores[i]+=r.score
+ }
+ return {...current,previous,oldScores:oldScores.map(x=>+x.toFixed(2)),priorStart,priorEnd,previousLabels}
+}
+function currentRange(d,now,key){
  if(key!=='today'){
-  const w=d.windows[key],end=moment(d.updatedAt),n=w.values.length
+  const w=d.windows[key]??(key==='3d'?{values:d.windows['7d'].values.slice(-3),labels:d.windows['7d'].labels.slice(-3)}:null)
+  const end=moment(d.updatedAt),n=w.values.length
   const step=key==='24h'?hourMs:dayMs,start=end-n*step
   const items=[],scores=Array(n).fill(0),highlights=new Map()
   for(const r of d.reports){
@@ -466,7 +508,8 @@ function roll(d,now=Date.now(),key=period){
    if(r.score>=5&&(!highlights.has(i)||highlights.get(i).score<r.score))highlights.set(i,r)
   }
   const events=Array.from(highlights,([index,r])=>({index,title:r.kind+' · '+r.score+' 分 · '+r.title}))
-  return {key,start,end,fresh:true,items,labels:w.labels,values:w.values,sources:w.sources,scores:scores.map(x=>+x.toFixed(2)),events,undatedHour:0}
+  const sources=w.sources??Object.entries(types).map(([id,name])=>({name,value:items.filter(x=>x.platform===id).length})).filter(x=>x.value)
+  return {key,start,end,fresh:true,items,labels:w.labels,values:w.values,sources,scores:scores.map(x=>+x.toFixed(2)),events,undatedHour:0}
  }
  const start=beijingStart(now),end=Math.min(moment(d.updatedAt),now)
  const fresh=end>=start,n=fresh?Math.max(1,Math.ceil((end-start)/hourMs)):0
@@ -555,15 +598,33 @@ function socialDetails(){
  '<h4>触发条件</h4><p>每小时至少 20 条、涉及至少 10 个平台账号。账号数未知的样本累计 50 条也会提示。单平台或合计达到 10 条、5 个账号，且达到此前连续 6 小时同口径中位数的 3 倍时，提示突增。</p>'+
  '<p class="hint">发帖量按平台和帖子去重，含未达单帖门槛的内容。账号按平台分别统计。缺失时段不补零，汇总量不叠加到热度曲线。</p>')
 }
+function changeLabel(current,prior,unit){
+ const delta=+(current-prior).toFixed(2)
+ if(!delta)return '<strong class="flat">与同期持平</strong>'
+ const style=delta>0?'up':'fall'
+ const value=prior?Math.abs(delta/prior*100):0
+ const percent=value<.05?'不足 0.1%':fmt(Math.round(value*10)/10)+'%'
+ const label=prior?'较同期'+(delta>0?'上升 ':'下降 ')+percent:'同期为 0，新增 '+fmt(delta)+' '+unit
+ return '<strong class="'+style+'">'+label+'</strong>'
+}
 function chart(){
  const total=weight?sum(view.items.map(r=>r.score)):view.items.length
+ const prev=weight?view.oldScores:view.previous
+ const prior=+sum(prev).toFixed(2),unit=weight?'分':'篇'
+ const stamp=t=>date(new Date(t).toISOString())
+ const current=weight?+sum(view.scores).toFixed(2):sum(view.values)
+ const caption=view.key==='today'?'昨日同期':'同期'
+ const trend=changeLabel(current,prior,unit)
+ const bar='<div class="compareRow"><span class="currentPeriod">本期 '+stamp(view.start)+' – '+stamp(view.end)+'</span>'+
+   '<button id="compare" aria-label="显示同期曲线" aria-pressed="'+compare+'" data-action="compare"><i></i>对比同期</button></div>'+
+   (compare?'<div class="pastPeriod">'+caption+' '+stamp(view.priorStart)+' – '+stamp(view.priorEnd)+' · '+fmt(prior)+' '+unit+'</div>':'')
  const observed=view.social?.observations[0]
  const monitor=btn('social',!observed?'社媒量待采集':observed.t<view.end?'社媒量待更新':'社媒监测','modelLink')
  const covered=view.items.filter(r=>Object.keys(r.detail.counts).length).length
  const untimed=view.undatedHour?'<span>'+view.undatedHour+' 篇仅计入总量</span>':''
- const blank=!view.items.length?'截至 '+view.labels.at(-1)+' 暂无收录':view.undatedHour===view.items.length?'暂无具体发布时间':''
+ const blank=compare&&prior>0?'':!view.items.length?'截至 '+view.labels.at(-1)+' 暂无收录':view.undatedHour===view.items.length?'暂无具体发布时间':''
  return '<article class="card trend" id="trends">'+head('热度趋势'+btn('info',ico('info',17),'info','加权规则'),seg('metric',{weighted:'加权热度',raw:'报道篇数'},weight?'weighted':'raw'))+
- '<div class="measure"><b>'+fmt(total)+'</b><span>'+(weight?'分':'篇')+'</span><span class="spanRange">'+date(new Date(view.start).toISOString())+' – '+date(new Date(view.end).toISOString())+'</span></div>'+
+ '<div class="measure"><b>'+fmt(total)+'</b><span>'+unit+'</span>'+trend+'</div>'+bar+
  (blank?'<div class="noTrend">'+ico('clock',24)+blank+'</div>':'<div id="plot"></div>')+
  '<div class="rules"><span>收录 <b>'+view.items.length+' 篇</b></span><span>有传播数据 <b>'+covered+' 篇</b></span>'+untimed+monitor+btn('info','计分规则','modelLink')+'</div></article>'
 }
@@ -582,7 +643,7 @@ function media(){
 function plot(){
  clean?.()
  const el=$('#plot')
- clean=el?drawTrend(el,{...view,values:weight?view.scores:view.values}):undefined
+ clean=el?drawTrend(el,{...view,values:weight?view.scores:view.values,previous:weight?view.oldScores:view.previous,compare}):undefined
 }
 function render(){
  if(!data)return
@@ -614,7 +675,7 @@ function info(){
  '<h4>粉丝、浏览和互动</h4><p>采用边际递减曲线 H(x, k) = √x ÷ (√x + √k)。指标达到 k 时得到该项上限的一半。</p>'+
  '<ul class="formula"><li>浏览 V = 7 × H(浏览量, 50,000)</li><li>粉丝 F = 5 × H(粉丝数, 100,000) × (1 − V / 10)</li><li>互动 I = 10 × H(4 × 转发 + 2 × 评论 + 点赞, 500)</li></ul>'+
  '<p>浏览量越高，粉丝规模的额外贡献越小。未采集的指标不加分。相同链接计一次，同稿第 n 次转载乘以 0.55 ÷ √n。</p>'+
- '<h4>如何看趋势</h4><p>今天从北京时间零点起算。近 24 小时、7 天和 30 天以数据截止时刻向前滚动。横轴标注时段终点，今天和近 24 小时按小时统计，近 7 天和近 30 天按日统计。滚动时段沿用供稿时间分组。今天的分时曲线只纳入时间明确的报道。分值衡量样本的传播强度，系数为初始设定，尚未用长期数据校准。数据截至 '+date(new Date(end).toISOString())+'。</p>')
+ '<h4>如何看趋势</h4><p>蓝色实线为本期，灰色虚线为同期。今天按北京时间与昨天同一时段比较，分时曲线与涨跌幅只计入有明确时刻的报道。近 24 小时、近 3 天及近 7 天对比紧邻的前一个等长时段。涨跌幅按本期与同期之差除以同期计算，基数为零时显示新增量。横轴为各时段截止时间。分值衡量样本的传播强度，系数为初始设定，尚未用长期数据校准。数据截至 '+date(new Date(end).toISOString())+'。</p>')
 }
 const counterNames={followers:'粉丝',views:'浏览',reposts:'转发',comments:'评论',likes:'点赞'}
 const originNames={counter:'供稿指标'}
@@ -636,6 +697,9 @@ document.addEventListener('click',ev=>{
  const b=ev.target.closest('[data-action]');if(!b)return
  const {action,key}=b.dataset
  if(action==='metric'){weight=key==='weighted';$('#trends').outerHTML=chart();plot()}
+ if(action==='compare'){
+  compare=!compare;$('#trends').outerHTML=chart();plot();$('#compare').focus({preventScroll:true})
+ }
  if(action==='area'){region=key;limit=24;$('#reports').outerHTML=media()}
  if(action==='more'){limit+=24;$('#reports').outerHTML=media()}
  if(action==='refresh')load(true)
