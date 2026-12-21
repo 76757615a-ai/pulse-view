@@ -55,7 +55,7 @@ html{scroll-padding-top:92px}.top{height:65px}.tools{gap:6px}.heading{margin:28p
 <div role="status" id="warn" hidden></div>
 <div id="content" class="grid"></div>
 <noscript>请开启 JavaScript 查看趋势和报道。</noscript>
-<footer><span>北京时间 · 数据源每小时更新</span><span>页面每分钟同步</span></footer>
+<footer><span>北京时间 · 每小时检查数据</span><span>页面每分钟同步</span></footer>
 </main>
 <dialog aria-labelledby="dlgTitle"><div id="inner"></div></dialog>
 <div id="notice" role="status"></div>
@@ -442,7 +442,7 @@ const dialog=$('dialog'),empty=s=>'<p class="empty">'+s+'</p>'
 let data,view,period=$('#period').value,region='',platform='',weight=true,compare=true,clean,loading=false,limit=24
 const moment=s=>Date.parse(s)
 function roll(d,p){
- const end=Math.min(moment(d.writtenAt),moment(d.updatedAt))
+ const end=moment(d.updatedAt)
  const n=p==='24h'?24:p==='7d'?7:30,step=p==='24h'?3600000:86400000
  const bin=()=>Array(n).fill(0), current=bin(),prior=bin(),scores=bin(),oldScores=bin(),items=[],counts=new Map(),highlights=new Map()
  const labels=current.map((_,i)=>{const stamp=date(new Date(end-(n-i-1)*step).toISOString());return n===24?stamp.slice(6):stamp.slice(0,5)})
@@ -458,7 +458,8 @@ function roll(d,p){
  }
  const events=Array.from(highlights,([index,r])=>({index,title:r.kind+' · '+r.score+' 分 · '+r.title}))
  const sources=Array.from(counts,([name,value])=>({name,value}))
- return {values:current,previous:prior,scores:scores.map(x=>+x.toFixed(2)),oldScores:oldScores.map(x=>+x.toFixed(2)),items,labels,sources,events}
+ const w=d.windows?.[p]
+ return {values:w?.values??current,previous:w?.previous??prior,scores:scores.map(x=>+x.toFixed(2)),oldScores:oldScores.map(x=>+x.toFixed(2)),items,labels:w?.labels??labels,sources:w?.sources??sources,events}
 }
 function chart(){
  const v=weight?view.scores:view.values,prev=weight?view.oldScores:view.previous
@@ -474,7 +475,7 @@ function row(r){
  const high=r.detail.power>=85||r.score>=10
  const label=fmt(r.score)+' 分'
  const href='href="'+e(r.url)+'" target="_blank" rel="noopener noreferrer"'
- return '<div class="story">'+logo(r)+'<a class="words" '+href+'><b>'+e(r.title)+'</b><span class="meta">'+e(r.source)+'<em></em>'+areas[r.region]+'<em></em>'+types[r.platform]+'</span></a><time datetime="'+e(r.publishedAt)+'">'+date(r.publishedAt)+'</time><button type="button" class="score scoreBtn '+(high?'w3':r.score>=5?'w2':'')+'" data-action="score" data-id="'+e(r.id)+'" title="查看分值明细" aria-label="'+e(r.source)+' '+label+'，查看分值明细">'+label+ico('info',13)+'</button><a class="original" '+href+'>原文链接</a></div>'
+ return '<div class="story">'+logo(r)+'<a class="words" '+href+'><b>'+e(r.title)+'</b><span class="meta">'+e(r.source)+'<em></em>'+areas[r.region]+'<em></em>'+types[r.platform]+'</span></a><time datetime="'+e(r.publishedAt)+'">'+date(r.publishedAt)+'</time><button type="button" class="score scoreBtn '+(high?'w3':r.score>=5?'w2':'')+'" data-action="score" data-id="'+e(r.id)+'" title="查看分值明细" aria-label="'+e(r.source)+' '+label+'，查看分值明细">'+label+ico('info',13)+'</button><a class="original" '+href+'>'+(/^https?:\/\/(?:www\.)?(?:x|twitter)\.com\/\w+\/?$/i.test(r.url)?'账号主页':'原文链接')+'</a></div>'
 }
 function media(){
  const items=view.items.filter(r=>(!region||r.region===region||(region==='hktw'&&['hkmo','tw'].includes(r.region)))&&(!platform||r.platform===platform))
@@ -502,7 +503,7 @@ function render(){
  })
 }
 function info(){
- const end=Math.min(moment(data.updatedAt),moment(data.writtenAt))
+ const end=moment(data.updatedAt)
  popup('热度模型 · M1','<p>每条报道的分值由基础分、媒体权威、粉丝规模、实际浏览和转评赞构成。同稿转载再折减。得分按发表时间累加，后续互动变化会更新原发表日的得分。</p>'+
  '<h4>媒体与账号</h4><p>每条基础 1 分。编辑权威加分为 14 ×（权威系数 ÷ 100）²。通讯社等 100，重点媒体 92，专业媒体 70，区域媒体 55，聚合来源 30。个人账号不继承所在平台的权威系数。供稿方可提供 0 至 100 的细分系数。</p>'+
  '<h4>粉丝、浏览和互动</h4><p>采用边际递减曲线 H(x, k) = √x ÷ (√x + √k)。指标达到 k 时得到该项上限的一半。</p>'+
@@ -511,20 +512,20 @@ function info(){
  '<h4>如何看趋势</h4><p>蓝线为本期，虚线为紧邻的上一周期。上期少于 5 篇时只显示绝对差。来源分布按篇数统计。分值衡量样本的传播强度，系数为初始设定，尚未用长期数据校准。数据截至 '+date(new Date(end).toISOString())+'。</p>')
 }
 const counterNames={followers:'粉丝',views:'浏览',reposts:'转发',comments:'评论',likes:'点赞'}
-const originNames={counter:'供稿指标',archive:'历史快照',summary:'供稿摘要'}
+const originNames={counter:'供稿指标'}
 function breakdown(id){
  const r=data.reports.find(item=>item.id===id)
  if(!r)return
  const d=r.detail
  const rows=[['基础',1],['媒体权威',d.parts.authority],['粉丝规模',d.parts.audience],['实际浏览',d.parts.exposure],['转评赞',d.parts.engagement]]
  const observed=Object.keys(d.counts).length
- const counters=Object.keys(counterNames).map(k=>'<div><span>'+counterNames[k]+'</span><b>'+(d.counts[k]===undefined?'未采集':(d.basis[k]==='summary'&&k==='followers'?'约 ':'')+fmt(d.counts[k]))+'</b><small>'+(originNames[d.basis[k]]||'')+'</small></div>').join('')
+ const counters=Object.keys(counterNames).map(k=>'<div><span>'+counterNames[k]+'</span><b>'+(d.counts[k]===undefined?'未采集':fmt(d.counts[k]))+'</b><small>'+(originNames[d.basis[k]]||'')+'</small></div>').join('')
  const evidence=d.observedAt?'供稿采样时间 '+date(d.observedAt):''
  popup('分值明细','<div class="score-head"><strong>'+fmt(r.score)+' 分</strong><span>'+e(r.kind)+' · 权威系数 '+fmt(d.power)+'</span></div><p>'+e(r.title)+'</p><div class="parts">'+rows.map(([label,v])=>'<div><span>'+label+'</span><b>'+fmt(v)+'</b></div>').join('')+'</div>'+
  (d.replica?'<p class="hint">同稿第 '+d.replica+' 次转载，合计乘以 '+d.discount.toFixed(3)+'。</p>':'')+
  '<h4>指标覆盖 · '+observed+' / 5</h4><div class="counters">'+counters+'</div>'+
- '<p class="hint">'+(evidence?evidence+'。':'')+(Object.values(d.basis).includes('archive')?'历史快照采自 12 月 21 日 14 时段。':'')+'转发、评论、点赞按 4、2、1 计入。未采集项不加分，实际传播可能被低估。各项独立四舍五入。</p>'+
- '<div class="score-actions">'+btn('info','完整公式','light')+'<a class="primary" target="_blank" rel="noopener noreferrer" href="'+e(r.url)+'">原文链接</a></div>')
+ '<p class="hint">'+(evidence?evidence+'。':'')+'转发、评论、点赞按 4、2、1 计入。未采集项不加分，实际传播可能被低估。各项独立四舍五入。</p>'+
+ '<div class="score-actions">'+btn('info','完整公式','light')+'<a class="primary" target="_blank" rel="noopener noreferrer" href="'+e(r.url)+'">'+(/^https?:\/\/(?:www\.)?(?:x|twitter)\.com\/\w+\/?$/i.test(r.url)?'账号主页':'原文链接')+'</a></div>')
 }
 document.addEventListener('click',ev=>{
  const b=ev.target.closest('[data-action]');if(!b)return
@@ -571,13 +572,14 @@ async function load(loud=false){
     if(Date.parse(next.writtenAt)<Date.parse(data.writtenAt))return
    }finally{clearTimeout(timer)}
   }
+  if(data&&moment(next.updatedAt)<moment(data.updatedAt))throw Error('Older snapshot')
   if(next.version!==3||next.model!=='M1'||!Array.isArray(next.reports)||!next.reports.every(r=>/^https?:\/\//i.test(r.url)&&Number.isFinite(r.score)&&r.score>0&&r.detail?.counts))throw Error()
   const first=!data,changed=first||JSON.stringify(data)!==JSON.stringify(next)
   if(changed){
    const prev=data;data=next;try{render()}catch(err){data=prev;throw err}
    if(first&&['#reports','#sources','#trends'].includes(location.hash))$(location.hash)?.scrollIntoView()
   }
-  $('#sync').textContent='更新于 '+date(next.writtenAt)
+  $('#sync').textContent='数据截至 '+date(next.updatedAt)
   $('#warn').hidden=true
   if(loud)notice(changed?'已同步最新报道':'已是最新快照')
  }catch(error){
