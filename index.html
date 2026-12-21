@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f6f8"><meta name="robots" content="noindex,nofollow">
+<title>ACCA演讲舆情</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiIiB4Mj0iLjg4IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzEzYWFmZiIvPjxzdG9wIG9mZnNldD0iLjk2IiBzdG9wLWNvbG9yPSIjMTY1MmZhIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTIiIGZpbGw9InVybCgjYikiLz48cGF0aCBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGQ9Ik04IDE5djNtNi05djE0bTYtMTl2MjRtNi0xOHYxMm02LTh2MyIvPjwvc3ZnPg0K"><style>*{box-sizing:border-box}
+:root{--ink:#171a22;--sub:#676e7e;--blue:#086ee8;--line:#ebedf2;--wash:#f4f6fa;--pad:clamp(22px,2.1vw,32px);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;color:var(--ink);background:#f5f6f8;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+body,h1,h2,h3,h4,p{margin:0}body{min-width:300px}a,button,select,input{font:inherit;color:inherit}button,a,select{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .18s,color .18s,box-shadow .18s}button,select,input{border:0;background:none;padding:0}button{display:inline-flex;align-items:center;justify-content:center;gap:6px}a{text-decoration:none}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #8dc1ff;outline-offset:3px}svg,img{display:block;flex:none}i,em{display:inline-block;font-style:normal}button:hover,a:hover{color:var(--blue)}[hidden]{display:none!important}small{font-size:.875rem;color:var(--sub)}
+.wrap{width:min(90%,1256px);margin:auto}header{background:rgb(255 255 255 / 93%);backdrop-filter:blur(18px);position:sticky;top:0;z-index:10;border-bottom:1px solid #151b2c12}.top,.tools,nav,.brand,.heading,.actions,.hline,.period,.cardhead,.measure,.meta,.byline,.row,.dlghead,.claimtitle,.entry,.entrybody,.filterbar,.seg,footer,h2{display:flex;align-items:center}.top{height:70px;justify-content:space-between;position:relative}.brand{gap:10px;font-size:1.64rem;letter-spacing:-1px;font-weight:720}.brand:hover{color:inherit}nav{gap:clamp(28px,3.3vw,54px);position:absolute;inset:0 auto 0 50%;transform:translateX(-50%);white-space:nowrap;height:100%}nav a{height:100%;display:grid;place-items:center;position:relative;color:#545b68;font-size:.96rem;font-weight:500}nav a[aria-current]{font-weight:650;color:var(--blue)}nav a[aria-current]::after{content:"";position:absolute;bottom:-1px;width:100%;height:3px;border-radius:3px;background:var(--blue)}.tools{gap:12px;margin-right:-8px}.tools button,.round,.filt,.bookmark,#refresh{width:38px;height:38px;border-radius:50%;color:#363d4b}.tools button:hover,.round,.filt:hover,.bookmark:hover,#refresh:hover{background:#eef2f8;color:var(--blue)}
+.heading{justify-content:space-between;margin:34px 0 25px;gap:12px}.hline{gap:13px;min-width:0}h1{font-size:clamp(1.82rem,2.4vw,2.18rem);letter-spacing:-.04em;line-height:1.35;white-space:nowrap}#subject{color:#454c5c;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;border-left:1px solid #d1d5de;padding-left:16px;margin-left:4px;font-weight:500;font-size:1rem;line-height:1.25}#demo{background:#e6ecf6;color:#536885;border:1px solid #d9e2ef;font-size:.78rem;border-radius:7px;padding:3px 8px;white-space:nowrap}.actions{gap:6px;flex:none}#sync{color:var(--sub);font-size:.875rem}#refresh{width:31px;height:31px;color:#626e82}.spin svg{animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.period{position:relative;margin-left:9px;background:white;border-radius:12px;border:1px solid #dee2e9;box-shadow:0 1px 2px #23324a06}.period i{position:absolute;left:14px;pointer-events:none;color:#3b424f}.period i:last-child{left:auto;right:11px}.period select{height:40px;appearance:none;padding:0 35px 0 41px;font-size:.9rem;line-height:1;border-radius:12px;font-weight:500}
+.grid{display:grid;grid-template-columns:minmax(0,1.88fr) minmax(370px,1fr);gap:22px}.card{min-width:0;background:white;border-radius:22px;box-shadow:0 3px 14px #1e315907,0 1px 3px #1e315906;border:1px solid #1929520a;padding:24px var(--pad) 18px}.cardhead,.dlghead,footer,.filterbar{justify-content:space-between}.cardhead{gap:9px;min-height:30px}h2{font-size:1.25rem;letter-spacing:-.025em;gap:8px;line-height:1.4;font-weight:650}.info{color:#8993a4}.link{color:var(--blue);font-size:.89rem;font-weight:500;padding-block:5px}.link:hover{color:#004cbc}.trend,.distribution{min-height:402px;display:flex;flex-direction:column}
+#compare{font-size:.875rem;color:#646c7a;gap:9px}#compare i{width:33px;height:20px;background:#cfd3da;border-radius:20px;padding:3px;transition:background .2s}#compare i:before{content:"";display:block;width:14px;height:14px;background:white;border-radius:50%;box-shadow:0 1px 2px #0002;transition:transform .25s}#compare[aria-pressed=true] i{background:#147dfb}#compare[aria-pressed=true] i:before{transform:translateX(13px)}.measure{gap:8px;margin-top:16px;line-height:1.2}.measure>b{font-size:2.65rem;font-weight:650;letter-spacing:-.045em}.measure>span{color:#717783;align-self:end;margin-bottom:6px;font-size:.95rem}.measure strong,.badge{display:inline-flex;align-items:center;gap:5px;width:fit-content;font-weight:550;font-size:.84rem;line-height:1.5;padding:4px 9px;border-radius:8px;background:#eff2f8;color:var(--sub)}.measure strong{margin-left:7px}.measure .up,.badge.true{color:#07825d;background:#e5f8f0}.measure .fall{color:#1162c9;background:#ebf3ff}.fall svg{transform:scaleY(-1)}.measure small{font-size:.84rem;margin-left:3px}
+#plot{margin-top:21px;height:252px;flex:auto;min-width:0}.sourcebody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:12px;padding-top:8px}.ring{width:175px;position:relative;aspect-ratio:1}.ring svg{transform:rotate(-90deg);width:100%;height:100%;overflow:visible}.ring circle{transition:stroke-width .18s}.ring div{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px}.ring b{font-size:1.78rem;font-weight:650;letter-spacing:-.04em}.ring span{font-size:.865rem;color:var(--sub);max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.legend{width:100%}.source{width:100%;display:grid;grid-template-columns:11px minmax(0,1fr) 24% 21%;text-align:left;gap:10px;font-size:.92rem;color:#353b46;min-height:32px}.source i{width:10px;height:10px;border-radius:50%}.source span,.source b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.source small,.source b{text-align:right}.source b{font-weight:600}.source small{font-size:.9rem}.seg{gap:4px;flex-wrap:wrap}.seg button,.minor{border-radius:9px;color:#646b79;font-size:.9rem;line-height:1.25;padding:8px 14px}.seg button[aria-pressed=true],.active,.minor{color:#096dea;background:#eaf3ff;font-weight:600}.seg button:hover{color:var(--blue);background:#f1f5fc}.filterbar{margin:14px 0 2px}.filt{width:34px;height:34px;color:#687181;border-radius:9px}.extra{margin:16px 0 5px}
+.entry{gap:10px;min-width:0}.entry+.entry,.claim+.claim{border-top:1px solid var(--line)}.entrybody{min-width:0;text-align:left;flex:1;gap:14px;padding:19px 0;justify-content:flex-start}.logo{display:grid;place-items:center;flex:none;width:41px;height:41px;background:#ebf2ff;color:#096fee;border-radius:12px}.press{color:white;background:linear-gradient(145deg,#ef5654,#d22532)}.weibo{background:#fff;border:1px solid #ebedf2}.x{background:#101115}.video{background:#ffeded;color:#ef4040}.words{flex:1;min-width:0}.words b,.claim b{font-weight:550;font-size:1rem;line-height:1.5;display:-webkit-box;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}.meta,time,.byline{color:var(--sub);font-size:.84rem;line-height:1.5}.meta{margin-top:6px;flex-wrap:wrap;gap:8px}.meta em{width:3px;height:3px;background:#adb3bf;border-radius:50%}.entry time{font-size:.875rem}.bookmark{color:#8c95a3;width:32px;height:32px;margin-right:-6px}.bookmark[aria-pressed=true] svg{fill:#147dfb;color:#147dfb}.claim{width:100%;align-items:flex-start;gap:6px;flex-direction:column;text-align:left;padding:23px 0}.claimtitle{gap:10px;align-items:flex-start}.badge{font-size:.79rem;padding:3px 7px;border-radius:7px;white-space:nowrap;flex:none}.badge.false{background:#ffeded;color:#d53036}.badge.pending{background:#fff4df;color:#a86306}.badge.misleading{background:#fff0e7;color:#bc541b}.claim .meta{margin-top:2px}.single .card{padding:28px 34px;min-height:366px}.single .claim{flex-direction:row;align-items:center;justify-content:space-between}.single .claim .meta{flex:none}.more{background:var(--wash);color:var(--blue);padding:12px;border-radius:10px;width:100%}.empty{text-align:center;color:var(--sub);padding:50px 0}
+footer{color:#717888;font-size:.83rem;padding:26px 0 40px}
+
+body:has(dialog[open]){overflow:hidden}dialog{width:min(94vw,580px);max-width:none;max-height:86dvh;padding:0;border:none;border-radius:23px;background:white;box-shadow:0 24px 92px #11254230;color:inherit;overscroll-behavior:contain}dialog[open]{animation:show .23s ease-out}dialog::backdrop{background:#14203942;backdrop-filter:blur(5px)}@keyframes show{from{opacity:0;transform:translateY(10px) scale(.99)}}.dlghead{position:sticky;z-index:1;top:0;background:white;padding:22px 26px 16px;border-bottom:1px solid var(--line)}.round{width:30px;height:30px;color:#5a6577}.dlgbod{padding:24px 26px;overflow-wrap:anywhere}h3{font-size:1.4rem;margin:18px 0 10px;line-height:1.5;letter-spacing:-.02em}h4{margin:22px 0 7px;font-size:1rem}.dlgbod p{line-height:1.74;color:#414b5a;margin-bottom:12px}.dlgbod p.hint,.muted{font-size:.88rem;color:var(--sub)}.dlgbod label{font-weight:600}.byline{gap:12px}.ref{display:block;padding:13px 16px;border-radius:12px;background:var(--wash);font-size:.93rem;margin:7px 0;line-height:1.5}a.ref{color:var(--blue)}.dlgbod input{display:block;width:100%;padding:13px 15px;background:var(--wash);border:1px solid #e1e5ec;border-radius:12px;margin:10px 0}.row{gap:10px;flex-wrap:wrap}.light,.primary{padding:12px 16px;border-radius:12px;background:#eef2f8;font-size:.935rem;font-weight:550}.primary{background:var(--blue);color:white}.primary:hover{background:#125ecf;color:white}hr{height:1px;border:none;background:var(--line);margin:22px 0}.distributionLine{display:grid;grid-template-columns:1fr auto;gap:12px;margin:8px 0 25px}.distributionLine b{font-weight:550}.distributionLine div{height:8px;grid-column:1/-1;border-radius:9px;background:var(--wash)}.distributionLine i{display:block;border-radius:9px;height:100%}#notice{position:fixed;bottom:40px;left:50%;transform:translate(-50%,10px);color:white;border-radius:16px;background:#1d2539;padding:11px 20px;opacity:0;transition:.2s;pointer-events:none;font-size:.94rem;z-index:20}#notice.on{opacity:1;transform:translate(-50%,0)}#warn{background:#fff4df;color:#92530c;padding:15px 20px;border-radius:10px;margin-bottom:20px}#formError{color:#ae342a}
+@media(min-width:1500px){.trend,.distribution{min-height:430px}.ring{width:192px}}
+@media(max-width:1100px){.wrap{width:94%}.grid{grid-template-columns:minmax(0,1.65fr) minmax(323px,1fr);gap:16px}.card{padding:20px}.seg button{padding:7px 10px}.claimtitle{gap:8px}.entrybody{gap:10px}.entry{gap:6px}.entry time{font-size:.81rem}.words .meta{gap:6px}}
+@media(max-width:880px){.wrap{width:92%}.grid{grid-template-columns:minmax(0,1fr)}.sourcebody{flex-direction:row;gap:28px;padding:12px 0 0;justify-content:space-around}.legend{width:58%}.ring{width:150px}.distribution{min-height:0}.top{height:61px}.tools{gap:0}.brand{font-size:1.4rem;gap:7px}.brand img{width:32px;height:32px}nav{gap:22px}nav a{font-size:.875rem}.heading{flex-wrap:wrap;margin:24px 0 18px}.actions{margin-left:auto}#subject{font-size:.92rem}.single .card{padding:20px}.cardhead,.single .claim{flex-wrap:wrap}.single .claim .meta{flex:auto}.cardhead h2{white-space:nowrap}.trend{min-height:340px}#plot{height:210px}}
+@media(max-width:680px){.wrap{width:calc(100% - 32px)}.top{height:95px;align-items:flex-start;padding-top:12px}nav{left:0;right:0;top:auto;bottom:0;height:44px;transform:none;justify-content:space-between;gap:8px}.tools{margin-top:-3px;gap:5px}.heading{gap:11px;margin:21px 0 14px}.hline{gap:9px;width:100%}h1{font-size:1.56rem}#subject{margin-left:2px;padding-left:10px;font-size:.88rem}#demo{font-size:.75rem;padding:2px 6px}.actions{width:100%;gap:2px}.period{margin-left:auto;border-radius:9px}.period select{height:34px;font-size:.84rem;padding:0 28px 0 34px}.period i{left:10px}.period i:last-child{right:8px}#sync{font-size:.81rem}.grid{gap:14px}.card,.single .card{border-radius:18px;padding:16px}.cardhead h2,h2{font-size:1.125rem}.link,#compare{font-size:.85rem}.measure{gap:5px;margin-top:9px;flex-wrap:wrap}.measure>b{font-size:2rem}.measure>span{font-size:.8rem;margin-bottom:3px}.measure strong{margin-left:4px;font-size:.76rem;padding:3px 5px}.measure small{font-size:.76rem}.trend{min-height:0}#plot{height:185px;margin-top:15px}.sourcebody{gap:15px;justify-content:space-between}.ring{width:35%;max-width:144px}.ring b{font-size:clamp(1rem,4.5vw,1.4rem)}.ring span{font-size:.74rem}.source{font-size:.82rem;gap:6px;grid-template-columns:8px 1fr auto 42px;min-height:29px}.source small{font-size:.8rem}.source i{width:8px;height:8px}.legend{width:auto;min-width:0;flex:1}.entrybody{align-items:flex-start;position:relative;padding:15px 0}.entry{align-items:flex-start}.entry time{position:absolute;left:2px;top:54px;font-size:.75rem;max-width:40px}.bookmark{margin-top:10px}.words b,.claim b{font-size:.95rem}.meta{font-size:.78rem}.logo{width:34px;height:34px;border-radius:9px}.filterbar{margin:9px 0 2px}.filt{flex:none}.seg{gap:1px}.seg button{font-size:.84rem;padding:7px 10px}.claim{padding:17px 0}.dlgbod{padding:18px}.dlghead{padding:18px}.dlgbod .meta{gap:5px}.single .cardhead{align-items:flex-start}.single .claim{flex-direction:column;align-items:flex-start}.single .feed .cardhead .filt{display:none}.single .claim .meta{flex-wrap:wrap}.badge{font-size:.75rem}footer{font-size:.75rem}#notice{min-width:max-content}}
+@media(max-width:400px){.sourcebody{gap:9px}.source{gap:4px;grid-template-columns:7px 1fr auto 38px}.source small,.source{font-size:.75rem}.source i{width:6px;height:6px}.seg button{padding:7px}.measure small{display:none}.entry .meta{line-height:1.6}.wrap{width:calc(100% - 24px)}.card{padding:14px}.meta{font-size:.76rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+.savedtip{font-size:.86rem;color:var(--sub);margin-bottom:16px}
+@media(min-width:755px) and (max-width:880px){
+ .wrap{width:94%}.grid{grid-template-columns:minmax(0,1.52fr) minmax(272px,1fr);gap:15px}.card{padding:17px;border-radius:18px}.sourcebody{flex-direction:column;gap:8px;padding-top:8px}.ring{width:140px}.ring b{font-size:1.55rem}.legend{width:100%}.source{min-height:28px;font-size:.87rem}.source small{font-size:.85rem}.entrybody{gap:10px}.entrybody{position:relative;min-height:94px;align-items:flex-start}.entrybody .logo{height:37px;width:37px}.entry time{position:absolute;left:0;top:61px;font-size:.75rem;line-height:1.15;max-width:42px;text-align:center}.words b,.claim b{font-size:.94rem}.claimtitle{gap:8px;flex-wrap:wrap}.claim .meta{font-size:.77rem}.claim{padding:18px 0}.badge{font-size:.75rem;padding:3px 6px}.measure>b{font-size:2.15rem}.measure small{font-size:.78rem}#plot{height:216px}.measure{gap:6px}.seg button{font-size:.86rem}.meta{font-size:.8rem}.cardhead h2{font-size:1.14rem}
+}
+@media(max-width:680px){.entrybody{min-height:90px}.entry time{line-height:1.15}}
+@media(max-width:359px){.sourcebody{flex-direction:column}.legend{width:100%}.ring{width:112px}.hline{gap:5px}#subject{font-size:.78rem}.period select{padding:0 23px 0 30px}.seg button{padding:7px 5px}}
+
+
+html{scroll-padding-top:92px}.top{height:65px}.tools{gap:6px}.heading{margin:28px 0 22px}.measure #compare{margin-left:auto}.trend #plot{height:216px}.rules{display:flex;gap:18px;color:var(--sub);align-items:center;justify-content:center;flex-wrap:wrap;font-size:.82rem;margin-top:12px}.rules b{font-weight:600;color:#353d4d}.rules span:first-child b{color:var(--blue)}.rules span+span{border-left:1px solid #e3e6ee;padding-left:18px}
+.feed{grid-column:1/-1}.feed .cardhead{margin-bottom:10px;flex-wrap:wrap}.feed h2 small{font-size:.84rem;font-weight:450}.selectors,.selecttype{display:flex;align-items:center;gap:16px}.selecttype{position:relative}.selecttype select{appearance:none;border:1px solid #e0e4ed;border-radius:9px;padding:7px 30px 7px 13px;font-size:.89rem}.selecttype svg{position:absolute;right:10px;pointer-events:none}.story{display:grid;align-items:center;grid-template-columns:42px minmax(0,1fr) 116px 96px 72px;gap:18px;padding:19px 0}.story+.story{border-top:1px solid var(--line)}.story time{font-size:.875rem;white-space:nowrap;text-align:right}.story .words b{font-size:1rem;-webkit-line-clamp:3}.score{font-size:.825rem;font-weight:550;white-space:nowrap;border-radius:7px;padding:4px 8px;justify-self:center;color:#646c7c;background:#f5f6f8}.w3{background:#e6f2ff;color:#0464ce}.w2{background:#eeebff;color:#6351bf}.original{color:var(--blue);text-align:right;font-weight:500;font-size:.91rem}.story:hover .original{text-decoration:underline}.trend .seg button{padding:7px 11px;font-size:.87rem}.trend .seg{padding:3px;gap:0;background:#f2f4f7;border-radius:11px}.trend .seg button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #17294315}
+@media(max-width:940px){.story{gap:12px;grid-template-columns:40px minmax(0,1fr) 99px 86px 60px}.rules{gap:8px;font-size:.75rem}.rules span+span{padding-left:8px}.top nav{gap:22px}.measure #compare{font-size:.79rem;gap:6px}.trend .seg button{padding:7px 8px}.top .tools{margin-right:0}.heading{margin:21px 0 17px}}
+@media(max-width:754px){.top{height:90px;align-items:flex-start;padding-top:11px}.top nav{height:41px;bottom:0;top:auto;left:0;right:0;transform:none;justify-content:space-between}.tools{margin-top:0}.top .brand{font-size:1.4rem}.top .brand img{width:31px;height:31px}.heading{flex-wrap:nowrap}.heading .actions{width:auto}.story{grid-template-columns:36px 1fr auto;gap:8px 10px;align-items:start;padding:16px 0}.story .words{grid-column:2/-1}.story .words b{font-size:.96rem}.story time{grid-column:2;text-align:left;align-self:center;font-size:.8rem}.story .score{grid-column:2;grid-row:2;justify-self:end;align-self:center}.story time{grid-row:2}.story .original{align-self:center;font-size:.85rem;grid-row:2;grid-column:3}.selectors{flex:1 0 100%;gap:2px;justify-content:space-between}.story .score{font-size:.75rem;padding:2px 5px}.selecttype select{font-size:.8rem;padding:7px 22px 7px 8px}.selecttype svg{right:6px}.feed .seg button{padding:8px}.trend #plot{height:181px}.rules{font-size:.76rem;gap:5px}.rules span+span{padding-left:5px}html{scroll-padding-top:105px}.trend .seg button{font-size:.79rem}footer{font-size:.76rem}}
+@media(max-width:440px){.top #sync{font-size:.8rem}.story{grid-template-columns:auto 1fr auto}.story time{grid-column:1/3}.story .score{grid-column:1/3}.trend .cardhead h2{font-size:1.04rem;gap:4px}.trend .seg button{padding:6px}.rules{gap:4px;font-size:.73rem}.rules span+span{padding-left:4px}.measure{margin-top:14px}h1{font-size:1.4rem}.period{margin:0}.feed .seg button{padding:7px 6px}.feed .cardhead{margin-bottom:4px}.story .words b{-webkit-line-clamp:4}.measure>b{font-size:1.82rem}}
+@media(max-width:360px){.trend .seg button,.feed .seg button{font-size:.75rem;padding:6px 4px}.rules span+span{border:none}h1{font-size:1.24rem}.selectors{flex-wrap:wrap}.score{max-width:90px}.period select{padding:0 23px 0 29px;font-size:.78rem}.story time{font-size:.76rem}.top .tools{gap:0}.measure{flex-wrap:wrap}}
+
+
+.modelLink{font-size:.84rem;color:var(--blue);font-weight:550}.scoreBtn{gap:6px;padding:7px 9px;border-radius:9px;font-size:.86rem}.scoreBtn:hover{box-shadow:inset 0 0 0 1px #2486ff55;background:#eaf4ff;color:var(--blue)}.scoreBtn svg{opacity:.85}.original:hover{text-decoration:underline}.score-head,.score-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.score-head strong{font-size:1.75rem;letter-spacing:-.04em}.score-head span{font-size:.88rem;color:var(--sub)}.parts,.counters{display:grid;gap:6px;text-align:center;grid-template-columns:repeat(5,minmax(0,1fr));margin:15px 0}.parts>div,.counters>div{display:grid;gap:6px;align-content:start;min-width:0}.parts>div{padding:12px 3px;background:var(--wash);border-radius:10px}.parts span,.counters span{font-size:.84rem;color:var(--sub)}.parts b,.counters b{font-weight:600;font-size:.94rem;font-variant-numeric:tabular-nums}.counters b{overflow-wrap:anywhere}.counters small{font-size:.74rem}.score-actions{margin:17px 0 0}.primary{display:inline-flex}.formula{margin:14px 0;padding:13px 18px 13px 30px;background:var(--wash);border-radius:12px;font-size:.92rem;line-height:1.9}.story .words{display:block}.story .words:hover{color:var(--blue)}
+@media(max-width:600px){.parts{grid-template-columns:repeat(3,1fr)}.counters{grid-template-columns:1fr;text-align:left}.counters>div{grid-template-columns:1fr 1.5fr 1fr}.counters small{text-align:right}.story .score{padding:5px 8px;gap:5px}.rules{gap:8px}.modelLink{font-size:.75rem}}
+
+</style>
+
+</head><body>
+<header><div class="wrap top">
+<a class="brand" href="#home" aria-label="回到顶部"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiIiB4Mj0iLjg4IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzEzYWFmZiIvPjxzdG9wIG9mZnNldD0iLjk2IiBzdG9wLWNvbG9yPSIjMTY1MmZhIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTIiIGZpbGw9InVybCgjYikiLz48cGF0aCBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGQ9Ik04IDE5djNtNi05djE0bTYtMTl2MjRtNi0xOHYxMm02LTh2MyIvPjwvc3ZnPg0K" width="36" height="36" alt="">Pulse</a>
+<nav aria-label="页面"><a href="#trends">热度趋势</a><a href="#sources">来源分布</a><a href="#reports">媒体动态</a></nav>
+<div class="tools"><span id="sync" role="status">正在同步</span><button data-action="refresh" id="refresh" title="立即同步" aria-label="立即同步" data-ico="refresh"></button></div>
+</div></header>
+<main class="wrap" id="home">
+<div class="heading"><h1>ACCA演讲舆情</h1>
+<div class="actions"><label class="period"><i data-ico="calendar"></i><select id="period" aria-label="统计周期"><option value="24h">近 24 小时</option><option selected value="7d">近 7 天</option><option value="30d">近 30 天</option></select><i data-ico="down"></i></label></div></div>
+<div role="status" id="warn" hidden></div>
+<div id="content" class="grid"></div>
+<noscript>请开启 JavaScript 查看趋势和报道。</noscript>
+<footer><span>北京时间 · 数据源每小时更新</span><span>页面每分钟同步</span></footer>
+</main>
+<dialog aria-labelledby="dlgTitle"><div id="inner"></div></dialog>
+<div id="notice" role="status"></div>
+<script id="snapshot" type="application/json">{"version":3,"model":"M1","subject":"ACCA演讲舆情","updatedAt":"2026-12-21T17:00:00+08:00","writtenAt":"2026-12-21T08:38:41.122Z","reports":[{"id":"r-tmcnet-1220","title":"China's Tech Ambitions Could Shift Risk to Household Savers","source":"TMCnet Insight（Rich Tehrani）","platform":"web","region":"overseas","publishedAt":"2026-12-21T11:22:30+08:00","url":"https://insight.tmcnet.com/insight/chinas-tech-ambitions-could-shift-risk-to-household-savers-8d0a9d","score":7.86,"kind":"编辑媒体","detail":{"tier":"industry","power":70,"counts":{},"basis":{},"observedAt":null,"activity":0,"parts":{"authority":6.86,"audience":0,"exposure":0,"engagement":0},"replica":0,"discount":1}},{"id":"r-mingpao-1221","title":"中国透视：地产不死 科技不活（明报专栏）","source":"明报（刘实）","platform":"press","region":"hkmo","publishedAt":"2026-12-21T00:00:00+08:00","url":"https://life.mingpao.com/general/article?issue=20261221&nodeid=1797788987810","score":12.85,"kind":"权威媒体","detail":{"tier":"major","power":92,"counts":{},"basis":{},"observedAt":null,"activity":0,"parts":{"authority":11.85,"audience":0,"exposure":0,"engagement":0},"replica":0,"discount":1}},{"id":"r-xueqiu-1220","title":"雪球笔记：靳卫萍演讲的房地产部分（持房收益率2.2%）","source":"雪球（達人知命）","platform":"social","region":"mainland","publishedAt":"2026-12-20T17:30:00+08:00","url":"https://www.xueqiu.com/8632046745/421655147","score":1,"kind":"个人账号","detail":{"tier":"individual","power":0,"counts":{},"basis":{},"observedAt":null,"activity":0,"parts":{"authority":0,"audience":0,"exposure":0,"engagement":0},"replica":0,"discount":1}},{"id":"r-sina-1220","title":"清华大学靳卫萍：放弃暴富幻想 当下A股难有大牛市","source":"新浪（转微博@新侠客行）","platform":"web","region":"mainland","publishedAt":"2026-12-20T16:14:00+08:00","url":"https://www.sina.cn/news/detail/5378234323569466.html","score":2.76,"kind":"转载","detail":{"tier":"individual","power":0,"counts":{"reposts":34,"comments":44},"basis":{"reposts":"archive","comments":"archive"},"observedAt":null,"activity":224,"parts":{"authority":0,"audience":0,"exposure":0,"engagement":4.01},"replica":1,"discount":0.55}},{"id":"r-aigupiao-1220","title":"清华大学靳卫萍：放弃暴富幻想 当下A股难有大牛市 两融平均担保比例逼近国家队出手线（爱股票）","source":"爱股票","platform":"web","region":"mainland","publishedAt":"2026-12-20T16:06:29+08:00","url":"https://news.aigupiao.com/detail/1615971","score":2.26,"kind":"其他来源","detail":{"tier":"aggregator","power":30,"counts":{},"basis":{},"observedAt":null,"activity":0,"parts":{"authority":1.26,"audience":0,"exposure":0,"engagement":0},"replica":0,"discount":1}},{"id":"r-guba-1220","title":"新浪股吧帖文：9·24回顾与两融平均担保比例247.05%","source":"新浪股吧","platform":"social","region":"mainland","publishedAt":"2026-12-20T07:48:00+08:00","url":"https://guba.sina.com.cn/?s=thread&bid=9279&tid=6167273","score":1.03,"kind":"个人账号","detail":{"tier":"individual","power":0,"counts":{"views":1,"comments":0},"basis":{"views":"summary","comments":"summary"},"observedAt":null,"activity":0,"parts":{"authority":0,"audience":0,"exposure":0.03,"engagement":0},"replica":0,"discount":1}},{"id":"r-xueqiu-1219","title":"雪球笔记：靳卫萍是给高层与官员讲课的中间层","source":"雪球（养叔的猫）","platform":"social","region":"mainland","publishedAt":"2026-12-19T23:55:00+08:00","url":"https://www.xueqiu.com/5742821612/421629456","score":1,"kind":"个人账号","detail":{"tier":"individual","power":0,"counts":{},"basis":{},"observedAt":null,"activity":0,"parts":{"authority":0,"audience":0,"exposure":0,"engagement":0},"replica":0,"discount":1}},{"id":"r-sohu-1219","title":"搜狐财经号同步：靳卫萍演讲全文摘要","source":"搜狐号","platform":"web","region":"mainland","publishedAt":"2026-12-19T21:31:00+08:00","url":"https://www.sohu.com/a/1117133376_122529857","score":1,"kind":"个人账号","detail":{"tier":"individual","power":0,"counts":{},"basis":{},"observedAt":null,"activity":0,"parts":{"authority":0,"audience":0,"exposure":0,"engagement":0},"replica":0,"discount":1}},{"id":"r-163-1219","title":"网易／投资者内参：清华大学靳卫萍演讲全文摘要","source":"网易号（曾权，编辑砚知）","platform":"web","region":"mainland","publishedAt":"2026-12-19T21:25:00+08:00","url":"https://m.163.com/dy/article/LEHRU1TU0556IIQK.html","score":1,"kind":"个人账号","detail":{"tier":"individual","power":0,"counts":{},"basis":{},"observedAt":null,"activity":0,"parts":{"authority":0,"audience":0,"exposure":0,"engagement":0},"replica":0,"discount":1}},{"id":"r-shum-1219","title":"The China Beijing Knows and the America It Imagines（Substack长文）","source":"Desmond Shum（Substack）","platform":"web","region":"overseas","publishedAt":"2026-12-19T16:41:33+08:00","url":"https://desmondshum.substack.com/p/the-china-beijing-knows-and-the-america","score":1,"kind":"个人账号","detail":{"tier":"individual","power":0,"counts":{},"basis":{},"observedAt":null,"activity":0,"parts":{"authority":0,"audience":0,"exposure":0,"engagement":0},"replica":0,"discount":1}},{"id":"r-longbridge-1219","title":"放弃暴富幻想！清华大学靳卫萍：当下A股难有大牛市（长桥转新浪财经头条）","source":"长桥 Longbridge（转新浪财经头条）","platform":"web","region":"mainland","publishedAt":"2026-12-19T13:34:00+08:00","url":"https://longbridge.com/zh-CN/news/309271701","score":4.32,"kind":"转载","detail":{"tier":"industry","power":70,"counts":{},"basis":{},"observedAt":null,"activity":0,"parts":{"authority":6.86,"audience":0,"exposure":0,"engagement":0},"replica":1,"discount":0.55}},{"id":"r-x-livermoer-1218","title":"@livermoerR：清华大学靳卫萍教授的演讲关于投资的部分（附657秒视频）","source":"X（@livermoerR）","platform":"social","region":"overseas","publishedAt":"2026-12-18T15:54:40+08:00","url":"https://x.com/livermoerR/status/2133833308857684374","score":10.32,"kind":"个人账号","detail":{"tier":"individual","power":0,"counts":{"views":49090,"reposts":125,"comments":13,"likes":460},"basis":{"views":"summary","reposts":"summary","comments":"summary","likes":"summary"},"observedAt":null,"activity":986,"parts":{"authority":0,"audience":0,"exposure":3.48,"engagement":5.84},"replica":0,"discount":1}},{"id":"r-creaders-1218","title":"29万亿拖欠账款、五中全会……清华教授演讲热传（万维读者）","source":"万维读者","platform":"web","region":"overseas","publishedAt":"2026-12-18T08:22:35+08:00","url":"https://news.creaders.net/china/2026/12/18/3079262.html","score":2.04,"kind":"转载","detail":{"tier":"regional","power":55,"counts":{},"basis":{},"observedAt":null,"activity":0,"parts":{"authority":4.24,"audience":0,"exposure":0,"engagement":0},"replica":2,"discount":0.388909}},{"id":"r-x-zq-1217","title":"@zq19871127：她 B 站有账号的，经常发她自己上课的视频","source":"X（@zq19871127）","platform":"social","region":"overseas","publishedAt":"2026-12-18T07:46:57+08:00","url":"https://x.com/zq19871127/status/2133710572764217515","score":5.31,"kind":"个人账号","detail":{"tier":"individual","power":0,"counts":{"views":20099,"comments":1,"likes":16},"basis":{"views":"summary","comments":"summary","likes":"summary"},"observedAt":null,"activity":18,"parts":{"authority":0,"audience":0,"exposure":2.72,"engagement":1.59},"replica":0,"discount":1}},{"id":"r-x-tiger-1217","title":"@TigerTide1024：靳卫萍演讲长文摘要（62分48秒）","source":"X（@TigerTide1024）","platform":"social","region":"overseas","publishedAt":"2026-12-18T00:00:00+08:00","url":"https://x.com/TigerTide1024/status/2133754969161634224","score":8.88,"kind":"个人账号","detail":{"tier":"individual","power":0,"counts":{"views":31045,"reposts":51,"comments":8,"likes":204},"basis":{"views":"archive","reposts":"archive","comments":"archive","likes":"archive"},"observedAt":null,"activity":424,"parts":{"authority":0,"audience":0,"exposure":3.08,"engagement":4.79},"replica":0,"discount":1}},{"id":"r-westca-1218","title":"29万亿拖欠账款、五中全会……清华教授演讲热传（温哥华天空转载）","source":"温哥华天空","platform":"web","region":"overseas","publishedAt":"2026-12-18T00:00:00+08:00","url":"https://www.westca.com/News/article/sid=1270973/lang=schinese.html","score":1.24,"kind":"转载","detail":{"tier":"aggregator","power":30,"counts":{},"basis":{},"observedAt":null,"activity":0,"parts":{"authority":1.26,"audience":0,"exposure":0,"engagement":0},"replica":1,"discount":0.55}},{"id":"r-x-falali-1217","title":"@falali2015推荐帖：主讲人靳卫萍教授是清华大学社科院副院长","source":"X（@falali2015）","platform":"social","region":"overseas","publishedAt":"2026-12-17T19:40:54+08:00","url":"https://x.com/falali2015/status/2133527856349319484","score":15.75,"kind":"个人账号","detail":{"tier":"individual","power":0,"counts":{"followers":28338,"views":1247644,"reposts":1236,"comments":129,"likes":5121},"basis":{"followers":"summary","views":"archive","reposts":"archive","comments":"archive","likes":"archive"},"observedAt":null,"activity":10323,"parts":{"authority":0,"audience":0.72,"exposure":5.83,"engagement":8.2},"replica":0,"discount":1}},{"id":"r-youtube-1213","title":"YouTube第三方频道转载：靳卫萍演讲完整视频","source":"YouTube（第三方频道）","platform":"video","region":"overseas","publishedAt":"2026-12-14T10:22:26+08:00","url":"https://www.youtube.com/watch?v=IEwOJB9YTfQ","score":1.88,"kind":"转载","detail":{"tier":"individual","power":0,"counts":{"views":13812},"basis":{"views":"summary"},"observedAt":null,"activity":0,"parts":{"authority":0,"audience":0,"exposure":2.41,"engagement":0},"replica":1,"discount":0.55}},{"id":"r-bastille-1207","title":"ACCA粤港澳大湾区首席财务官峰会深圳举行（活动报道）","source":"巴士的报","platform":"press","region":"hkmo","publishedAt":"2026-12-07T20:05:00+08:00","url":"https://www.bastillepost.com/hongkong/article/17344299-acca%e7%b2%b5%e6%b8%af%e6%be%b3%e5%a4%a7%e7%81%a3%e5%8d%80%e9%a6%96%e5%b8%ad%e8%b2%a1%e5%8b%99%e5%ae%98%e5%b3%b0%e6%9c%83%e6%b7%b1%e5%9c%b3%e8%88%89%e8%a1%8c-%e6%8e%a2%e8%a8%8eai%e6%99%82%e4%bb%a3","score":5.24,"kind":"编辑媒体","detail":{"tier":"regional","power":55,"counts":{},"basis":{},"observedAt":null,"activity":0,"parts":{"authority":4.24,"audience":0,"exposure":0,"engagement":0},"replica":0,"discount":1}}]}</script>
+<script>(function () {
+  'use strict';
+
+  const instances = new WeakMap();
+  const blue = '#0878ff';
+  const axis = '#687b92';
+  const format = new Intl.NumberFormat('zh-CN', { maximumSignificantDigits: 12 });
+  let sequence = 0;
+
+  function svg(parent, name, attrs, content) {
+    const node = document.createElementNS('http://www.w3.org/2000/svg', name);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    if (content != null) node.textContent = content;
+    parent.appendChild(node);
+    return node;
+  }
+
+  function div(parent, styles, content) {
+    const node = document.createElement('div');
+    Object.assign(node.style, styles);
+    if (content != null) node.textContent = content;
+    parent.appendChild(node);
+    return node;
+  }
+
+  // Hermite interpolation with a horizontal tangent at every local extremum.
+  // The curve stays inside the range of each pair of observations.
+  function curve(points) {
+    const d = points.map((p, i) => i ? p.y - points[i - 1].y : 0);
+    const slope = d.map((a, i) => {
+      const b = d[i + 1];
+      if (!i) return b || 0;
+      if (b == null) return a;
+      return a * b > 0 ? 2 * a * b / (a + b) : 0;
+    });
+    let path = 'M' + points[0].x + ',' + points[0].y;
+    for (let i = 1; i < points.length; i++) {
+      const a = points[i - 1], b = points[i], dx = (b.x - a.x) / 3;
+      path += ' C' + (a.x + dx) + ',' + (a.y + slope[i - 1] / 3) +
+        ' ' + (b.x - dx) + ',' + (b.y - slope[i] / 3) + ' ' + b.x + ',' + b.y;
+    }
+    return path;
+  }
+
+  function ticks(max, integers) {
+    const base = Math.pow(10, Math.floor(Math.log10((max || 4) / 4)));
+    let count = 4, step = Infinity;
+    for (const n of [4, 3]) {
+      for (const unit of [1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 15, 20]) {
+        const s = base * unit;
+        if (integers && !Number.isInteger(s)) continue;
+        if (n * s >= max && n * s < count * step) {
+          step = s;
+          count = n;
+        }
+      }
+    }
+    return Array.from({ length: count + 1 }, (_, i) => i * step);
+  }
+
+  function tickLabel(value) {
+    if (value >= 1e8) return format.format(value / 1e8) + '亿';
+    if (value >= 1e4) return format.format(value / 1e4) + '万';
+    return format.format(value);
+  }
+
+  function shortLabels(labels, selected) {
+    const times = selected.map(i => labels[i].match(/(?:^|\D)(\d{1,2}:\d{2})/)?.[1]);
+    const dates = selected.map(i => {
+      const date = labels[i].match(/(?:^|\D)(\d{1,2})[月./-](\d{1,2})(?!\d)/);
+      return date ? Number(date[1]) + '/' + Number(date[2]) : '';
+    });
+    if (dates.every(Boolean) && new Set(dates).size === dates.length) return dates;
+    if (times.every(Boolean)) return times;
+    return selected.map(i => labels[i]);
+  }
+
+  window.drawTrend = function drawTrend(el, { values = [], labels = [], previous = [], compare = false, events = [] }) {
+    instances.get(el)?.();
+    const last = values.length - 1;
+    const showPrevious = compare && previous.length === values.length;
+    const names = values.map((_, i) => String(labels[i] ?? i + 1));
+    const notes = new Map();
+    for (const { index, title } of events) {
+      if (!Number.isInteger(index) || index < 0 || index > last || !title) continue;
+      notes.set(index, notes.has(index) ? notes.get(index) + ' · ' + title : String(title));
+    }
+    const id = 'pulse-trend-' + (++sequence);
+    const host = div(el, {
+      width: '100%', height: '100%', position: 'relative', boxSizing: 'border-box',
+      touchAction: 'pan-y pinch-zoom', userSelect: 'none', borderRadius: '6px',
+      fontFamily: 'inherit', fontVariantNumeric: 'tabular-nums', background: '#fff'
+    });
+    const chart = svg(host, 'svg', {
+      width: '100%', height: '100%', 'aria-hidden': 'true', focusable: 'false',
+      style: 'display:block;pointer-events:none;overflow:hidden;font-family:inherit'
+    });
+    const tip = div(host, {
+      display: 'none', position: 'absolute', pointerEvents: 'none', zIndex: '3',
+      padding: '10px 13px', boxSizing: 'border-box', color: '#193354', background: '#fff',
+      border: '1px solid #e3eaf4', borderRadius: '11px', textAlign: 'left',
+      boxShadow: '0 5px 22px rgba(25,58,104,.12),0 1px 4px rgba(25,58,104,.05)',
+      lineHeight: '1.45', fontSize: '12px', whiteSpace: 'normal', overflowWrap: 'anywhere'
+    });
+    tip.setAttribute('aria-hidden', 'true');
+    const stamp = div(tip, {
+      color: '#5b708a', fontWeight: '500', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'
+    });
+    function tipRow(name, color) {
+      const row = div(tip, { display: 'flex', alignItems: 'center', gap: '7px', marginTop: '4px' });
+      div(row, { width: '7px', height: '7px', borderRadius: '50%', background: color });
+      div(row, { color: '#536982', flex: '1' }, name);
+      return div(row, { fontWeight: '650', fontSize: '14px', marginLeft: '9px' });
+    }
+    const current = tipRow('本期', blue);
+    const past = showPrevious && tipRow('上期', '#aabbd2');
+    const note = div(tip, {
+      color: '#344d6b', marginTop: '7px', paddingTop: '7px', borderTop: '1px solid #eef2f8',
+      WebkitLineClamp: '3', WebkitBoxOrient: 'vertical', overflow: 'hidden'
+    });
+    let width, height, x0, x1, points, marker, guide, oldMarker;
+    let active = last, visible = false, disposed = false;
+
+    function describe(i) {
+      host.setAttribute('aria-valuenow', i + 1);
+      host.setAttribute('aria-valuetext', [
+        names[i], '本期 ' + format.format(values[i]),
+        showPrevious && '上期 ' + format.format(previous[i]), notes.get(i)
+      ].filter(Boolean).join('，'));
+    }
+
+    function highlight(i, force = false) {
+      if (!points || (visible && active === i && !force)) return;
+      const p = points[i];
+      const opening = !visible;
+      visible = true;
+      active = i;
+      describe(i);
+      guide.setAttribute('visibility', 'visible');
+      guide.setAttribute('transform', 'translate(' + p.x + ',0)');
+      marker.setAttribute('cy', p.y);
+      if (oldMarker) oldMarker.setAttribute('cy', p.oldY);
+      stamp.textContent = names[i];
+      current.textContent = format.format(values[i]);
+      if (past) past.textContent = format.format(previous[i]);
+      note.style.display = notes.has(i) ? '-webkit-box' : 'none';
+      note.textContent = notes.get(i) || '';
+      Object.assign(tip.style, {
+        display: 'block', width: 'max-content', minWidth: Math.min(width - 8, 124) + 'px',
+        maxWidth: Math.min(width - 8, width < 440 ? 176 : 238) + 'px'
+      });
+      const w = tip.offsetWidth, h = tip.offsetHeight;
+      let left = p.x + 15 + w <= width - 4 ? p.x + 15 : p.x - w - 15;
+      let top = p.y - h / 2;
+      if (left < 4) {
+        left = Math.min(width - w - 4, p.x - w / 2);
+        top = p.y < height / 2 ? p.y + 12 : p.y - h - 12;
+      }
+      tip.style.left = Math.max(4, left) + 'px';
+      tip.style.top = Math.max(4, Math.min(top, height - h - 4)) + 'px';
+      if (opening && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+        tip.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 100, easing: 'ease-out' });
+      }
+    }
+
+    function hide() {
+      visible = false;
+      tip.style.display = 'none';
+      guide?.setAttribute('visibility', 'hidden');
+    }
+
+    function render() {
+      if (disposed || !host.clientWidth || !host.clientHeight) return;
+      if (width === host.clientWidth && height === host.clientHeight) return;
+      width = host.clientWidth;
+      height = host.clientHeight;
+      chart.replaceChildren();
+      chart.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+      const compact = width < 440;
+      const fontSize = compact ? 11 : 12;
+      const text = { fill: axis, 'font-size': fontSize, 'font-weight': 400 };
+      if (last < 0) {
+        svg(chart, 'text', { ...text, x: width / 2, y: height / 2, 'text-anchor': 'middle' }, '暂无数据');
+        return;
+      }
+      const series = showPrevious ? values.concat(previous) : values;
+      const marks = ticks(series.reduce((a, b) => Math.max(a, b), 0), series.every(Number.isInteger));
+      const top = 13, bottom = height - (compact ? 29 : 32);
+      const y = v => bottom - (bottom - top) * (v / marks[marks.length - 1]);
+      const yText = marks.map(tickLabel);
+      x0 = Math.max(26, ...yText.map(s => Math.ceil(s.length * fontSize * 0.65) + 14));
+      x1 = width - 13;
+      const x = i => last ? x0 + i * (x1 - x0) / last : (x0 + x1) / 2;
+      points = values.map((v, i) => ({ x: x(i), y: y(v), oldY: showPrevious ? y(previous[i]) : 0 }));
+      const defs = svg(chart, 'defs', {});
+      const fill = svg(defs, 'linearGradient', {
+        id: id + '-area', gradientUnits: 'userSpaceOnUse', x1: 0, x2: 0, y1: top, y2: bottom
+      });
+      for (const [offset, opacity] of [[0, 0.20], [0.58, 0.08], [1, 0.008]]) {
+        svg(fill, 'stop', { offset, 'stop-color': blue, 'stop-opacity': opacity });
+      }
+      const glow = svg(defs, 'radialGradient', { id: id + '-light' });
+      svg(glow, 'stop', { offset: 0, 'stop-color': blue, 'stop-opacity': 0.4 });
+      svg(glow, 'stop', { offset: 1, 'stop-color': blue, 'stop-opacity': 0 });
+      marks.forEach((v, i) => {
+        svg(chart, 'line', {
+          x1: x0, x2: x1, y1: y(v), y2: y(v), stroke: '#dce5ef',
+          'stroke-width': 0.85, 'stroke-dasharray': '3 4'
+        });
+        svg(chart, 'text', { ...text, x: x0 - 11, y: y(v) + 4, 'text-anchor': 'end' }, yText[i]);
+      });
+      const count = Math.min(last + 1, compact ? (width < 285 ? 3 : 4) : (width < 550 ? 5 : 7));
+      const selected = Array.from({ length: count }, (_, n) => count === 1 ? 0 : Math.round(n * last / (count - 1)));
+      const captions = shortLabels(names, selected);
+      const spacing = (x1 - x0) / Math.max(count - 1, 1);
+      selected.forEach((i, n) => {
+        const label = svg(chart, 'text', { ...text, y: height - 6, 'text-anchor': 'middle' }, captions[n].slice(0, 36));
+        let size = label.getComputedTextLength();
+        while (size > spacing - 6 && label.textContent.length > 2) {
+          label.textContent = label.textContent.slice(0, -2) + '…';
+          size = label.getComputedTextLength();
+        }
+        label.setAttribute('x', Math.max(size / 2 + 1, Math.min(x(i), width - size / 2 - 1)));
+      });
+      const line = { fill: 'none', 'stroke-linejoin': 'round', 'stroke-linecap': 'round' };
+      const path = curve(points);
+      if (last) {
+        svg(chart, 'path', {
+          d: path + ' L' + x1 + ',' + bottom + ' H' + x0 + ' Z', fill: 'url(#' + id + '-area)'
+        });
+      }
+      if (showPrevious) {
+        if (!last) svg(chart, 'circle', { cx: x(0), cy: points[0].oldY, r: 4, fill: '#b5c5da' });
+        svg(chart, 'path', {
+          ...line, d: curve(points.map(p => ({ x: p.x, y: p.oldY }))),
+          stroke: '#b5c5da', 'stroke-width': 2, 'stroke-dasharray': '5 5'
+        });
+      }
+      svg(chart, 'path', { ...line, d: path, stroke: blue, 'stroke-width': 3 });
+      for (const i of notes.keys()) {
+        if (i !== last) svg(chart, 'circle', {
+          cx: x(i), cy: points[i].y, r: 4.1, fill: '#fff', stroke: blue, 'stroke-width': 2.2
+        });
+      }
+      const end = { cx: x(last), cy: points[last].y };
+      svg(chart, 'circle', { ...end, r: 13, fill: 'url(#' + id + '-light)' });
+      svg(chart, 'circle', { ...end, r: 5.4, fill: blue, stroke: '#fff', 'stroke-width': 2.2 });
+      guide = svg(chart, 'g', { visibility: 'hidden' });
+      svg(guide, 'line', { x1: 0, x2: 0, y1: top, y2: bottom, stroke: '#83b9fa', 'stroke-dasharray': '3 3' });
+      if (showPrevious) oldMarker = svg(guide, 'circle', { r: 4, fill: '#b5c5da', stroke: '#fff', 'stroke-width': 1.5 });
+      marker = svg(guide, 'circle', { r: 5.4, fill: blue, stroke: '#fff', 'stroke-width': 2.2 });
+      if (visible) highlight(active, true);
+    }
+
+    function point(event) {
+      if (!points) return;
+      const rect = host.getBoundingClientRect();
+      const local = (event.clientX - rect.left) * width / rect.width;
+      const i = last ? Math.round((local - x0) * last / (x1 - x0)) : 0;
+      highlight(Math.max(0, Math.min(i, last)));
+    }
+
+    const controller = new AbortController();
+    const on = (node, type, fn) => node.addEventListener(type, fn, { signal: controller.signal });
+    if (last >= 0) {
+      host.tabIndex = 0;
+      host.setAttribute('role', 'slider');
+      host.setAttribute('aria-label', '走势数据，使用左右方向键查看');
+      host.setAttribute('aria-valuemin', 1);
+      host.setAttribute('aria-valuemax', last + 1);
+      describe(active);
+      on(host, 'focus', () => highlight(active));
+      on(host, 'blur', hide);
+      on(host, 'keydown', e => {
+        if (e.key === 'Escape') return hide();
+        const positions = {
+          ArrowLeft: active - 1, ArrowRight: active + 1, ArrowDown: active - 1, ArrowUp: active + 1,
+          Home: 0, End: last
+        };
+        if (!Object.hasOwn(positions, e.key)) return;
+        e.preventDefault();
+        highlight(Math.max(0, Math.min(last, positions[e.key])));
+      });
+      on(host, 'pointerenter', point);
+      on(host, 'pointermove', point);
+      on(host, 'pointerdown', event => {
+        if (event.pointerType === 'touch') host.setPointerCapture?.(event.pointerId);
+        point(event);
+      });
+      on(host, 'pointerleave', e => { if (e.pointerType !== 'touch') hide(); });
+      on(host, 'pointercancel', hide);
+      on(document, 'pointerdown', e => { if (!host.contains(e.target)) hide(); });
+    }
+    const observer = window.ResizeObserver ? new ResizeObserver(render) : null;
+    if (observer) observer.observe(host);
+    else on(window, 'resize', render);
+    render();
+    function cleanup() {
+      if (disposed) return;
+      disposed = true;
+      controller.abort();
+      observer?.disconnect();
+      host.remove();
+      instances.delete(el);
+    }
+    instances.set(el, cleanup);
+    return cleanup;
+  };
+})();
+</script>
+<script>'use strict';
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const icons={
+ career:'<path d="M2 9 12 4l10 5-10 5zM6 11v6q6 5 12 0v-6m3-1v7"/>',
+ publicRole:'<path d="M2 9h20L12 3 2 9Zm3 3v6m5-6v6m4-6v6m5-6v6M2 21h20"/>',
+ personal:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-9 16-9 16 0"/>',
+ search:'<circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/>',
+ settings:'<path d="m9.5 3 .6-1h3.8l.7 2 2.1 1.2 2.2-.3 2.1 3.6-1.4 1.8v3.3l1.4 1.9-2.1 3.6-2.2-.3-2.1 1.2-.7 2h-3.8l-.7-2-2.1-1.2-2.2.3L3 15.5l1.4-1.9v-3.3L3 8.5l2.1-3.6 2.2.3L9.4 4Z"/><circle cx="12" cy="12" r="3.5"/>',
+ refresh:'<path d="M20 4v5h-5M4 20v-5h5M4 9a8.3 8.3 0 0 1 15-3l1 3M20 15a8.3 8.3 0 0 1-15 3l-1-3"/>',
+ calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/>',
+ down:'<path d="m6 9 6 6 6-6"/>',close:'<path d="m6 6 12 12M6 18 18 6"/>',
+ mark:'<path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16l-6-4Z"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.2"/>',
+ trend:'<path d="m3 17 6-6 4 4 8-9m-6 0h6v6"/>',
+ share:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8 11 8-5m-8 7 8 5"/>',
+ adjust:'<path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>',
+ check:'<path d="m12 3 8 3v5q0 6-8 10-8-4-8-10V6Z"/><path d="m9 12 2 2 4-5"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ error:'<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/>',
+ warn:'<path d="M12 3 2 20h20ZM12 10v3m0 3v.1"/>',
+ paper:'<path d="M5 20h13a3 3 0 0 0 3-3V7h-4M3 4h14v13c0 4 4 3 4 0M3 4v13q0 3 3 3M7 9h6m-6 5h6"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
+ video:'<rect x="3" y="5" width="18" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/>',
+ chat:'<path d="M5 17a9 8 0 1 1 4 2l-5 1z"/><path d="M8 11h8"/>'
+};
+const ico=(k,n=20)=>'<svg aria-hidden="true" viewBox="0 0 24 24" width="'+n+'" height="'+n+'" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+icons[k]+'</svg>';
+$$('[data-ico]').forEach(el=>el.innerHTML=ico(el.dataset.ico,el.closest('.actions')?17:21));
+const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.toLocaleString('zh-CN',{maximumFractionDigits:2});
+const date=s=>new Date(Date.parse(s)+28800000).toISOString().slice(5,16).replace('T',' ').replace('-','/');
+const sum=v=>v.reduce((a,b)=>a+b,0);
+const colors=['#147dfb','#5ac7e9','#7764ed','#ffad47','#38bd96'];
+const areas={mainland:'中国大陆',hkmo:'港澳',tw:'台湾',overseas:'海外'};
+const types={press:'报纸刊物',web:'新闻网站',social:'社交媒体',video:'视频平台'};
+
+function btn(action,content,cls='link',label=''){
+ return '<button class="'+cls+'" data-action="'+action+'" '+(label?'aria-label="'+e(label)+'" title="'+e(label)+'"':'')+'>'+content+'</button>'
+}
+function seg(action,items,active){
+ return '<div class="seg">'+Object.entries(items).map(([key,text])=>'<button data-action="'+action+'" data-key="'+key+'" aria-pressed="'+(active===key)+'">'+text+'</button>').join('')+'</div>'
+}
+const head=(str,extra='')=>'<div class="cardhead"><h2>'+str+'</h2>'+extra+'</div>';
+function sourceCard(w){
+ const list=[...w.sources].sort((a,b)=>b.value-a.value),total=sum(w.values);
+ const group=list.length>5?list.slice(0,4).concat({name:'其他来源',value:sum(list.slice(4).map(v=>v.value))}):list;
+ let off=0;
+ const arcs=group.map(({value},i)=>{
+ const n=total?value/total*100:0, gap=n===100?0:Math.min(n*.3,.65);
+ const arc='<circle data-slice="'+i+'" cx="100" cy="100" r="85" pathLength="100" stroke="'+colors[i]+'" stroke-dasharray="'+(n-gap)+' '+(100-n+gap)+'" stroke-dashoffset="'+(-off-gap/2)+'"/>';
+ off+=n;return n?arc:''
+ }).join('');
+ const rows=group.map(({name,value},i)=>'<button class="source" data-action="sources" data-i="'+i+'"><i style="background:'+colors[i]+'"></i><span>'+e(name)+'</span><b>'+fmt(value)+'</b><small>'+(total?fmt(Math.round(value/total*1000)/10):0)+'%</small></button>').join('');
+ return '<article class="card distribution" id="sources">'+head('来源分布',btn('sources','查看详情'))+'<div class="sourcebody"><div class="ring"><svg aria-hidden="true" viewBox="0 0 200 200" fill="none" stroke-width="26"><circle cx="100" cy="100" r="85" stroke="#f1f4fa"/>'+arcs+'</svg><div><b id="ringvalue">'+fmt(total)+'</b><span id="ringname">报道总数</span></div></div><div class="legend">'+(rows||'<small>暂无来源</small>')+'</div></div></article>'
+}
+function logo(r){
+ if(/^X(?:（|$)/.test(r.source))return '<span class="logo x"><svg viewBox="0 0 24 24" width="22" fill="white"><path d="M2 2h6.1l5.3 7.1L19.5 2h2.2l-7.4 8.5L22 22h-6.1l-5.8-7.7L3.5 22H1.3l7.8-9L2 2zm3.1 1.6 11.6 16.8h2.2L7.3 3.6Z"/></svg></span>';
+ if(r.source==='微博')return '<span class="logo weibo"><svg viewBox="0 0 36 36" width="32"><path fill="#ed3329" d="M4 23C2 18 14 6 18 9c1 1 0 5 1 5 7-3 9-1 7 3 12 5-3 16-14 13-5-1-7-3-8-7"/><ellipse cx="16" cy="23" rx="9" ry="6" fill="white"/><ellipse cx="15" cy="23" rx="5" ry="4"/><circle cx="14" cy="24" r="1.6" fill="white"/><path fill="none" stroke="#ff9900" stroke-linecap="round" stroke-width="2.6" d="M23 5q10-1 9 9m-9-5q5 0 5 5"/></svg></span>';
+ return '<span class="logo '+r.platform+'">'+ico({press:'paper',video:'video',web:'globe',social:'chat'}[r.platform],23)+'</span>';
+}
+function popup(title,body){
+ $('#inner').innerHTML='<div class="dlghead"><h2 id="dlgTitle">'+title+'</h2>'+btn('close',ico('close',19),'round','关闭')+'</div><div class="dlgbod">'+body+'</div>';
+ if(!dialog.open)dialog.showModal();
+ dialog.scrollTop=0;
+}
+function sources(){
+ const w=view,t=sum(w.values);
+ popup('来源分布',[...w.sources].sort((a,b)=>b.value-a.value).map((s,i)=>'<div class="distributionLine"><b>'+e(s.name)+'</b><span>'+fmt(s.value)+' 条 · '+(t?fmt(Math.round(s.value/t*1000)/10):0)+'%</span><div><i style="width:'+(t?100*s.value/t:0)+'%;background:'+colors[i%colors.length]+'"></i></div></div>').join('')||empty('暂无来源'))
+}
+const dialog=$('dialog'),empty=s=>'<p class="empty">'+s+'</p>'
+let data,view,period=$('#period').value,region='',platform='',weight=true,compare=true,clean,loading=false,limit=24
+const moment=s=>Date.parse(s)
+function roll(d,p){
+ const end=Math.min(moment(d.writtenAt),moment(d.updatedAt))
+ const n=p==='24h'?24:p==='7d'?7:30,step=p==='24h'?3600000:86400000
+ const bin=()=>Array(n).fill(0), current=bin(),prior=bin(),scores=bin(),oldScores=bin(),items=[],counts=new Map(),highlights=new Map()
+ const labels=current.map((_,i)=>{const stamp=date(new Date(end-(n-i-1)*step).toISOString());return n===24?stamp.slice(6):stamp.slice(0,5)})
+ for(const r of d.reports){
+  const diff=end-moment(r.publishedAt),k=Math.floor(diff/step)
+  if(diff<0||k>=2*n)continue
+  const i=n-1-k%n
+  if(k>=n){prior[i]++;oldScores[i]+=r.score;continue}
+  current[i]++;scores[i]+=r.score;items.push(r)
+  const group=types[r.platform]
+  counts.set(group,(counts.get(group)||0)+1)
+  if(r.score>=5&&(!highlights.has(i)||highlights.get(i).score<r.score))highlights.set(i,r)
+ }
+ const events=Array.from(highlights,([index,r])=>({index,title:r.kind+' · '+r.score+' 分 · '+r.title}))
+ const sources=Array.from(counts,([name,value])=>({name,value}))
+ return {values:current,previous:prior,scores:scores.map(x=>+x.toFixed(2)),oldScores:oldScores.map(x=>+x.toFixed(2)),items,labels,sources,events}
+}
+function chart(){
+ const v=weight?view.scores:view.values,prev=weight?view.oldScores:view.previous
+ const a=+sum(v).toFixed(2),b=+sum(prev).toFixed(2),delta=+(a-b).toFixed(2)
+ const covered=view.items.filter(r=>Object.keys(r.detail.counts).length).length
+ const kind=delta===0?'flat':delta>0?'up':'fall'
+ const label=!b?'上期无收录':delta===0?'持平':sum(view.previous)<5?'较上期 '+(delta>0?'+':'−')+fmt(Math.abs(delta))+(weight?' 分':' 篇'):(delta>0?'上升 ':'下降 ')+fmt(Math.round(Math.abs(delta/b)*1000)/10)+'%'
+ return '<article class="card trend" id="trends">'+head('热度趋势'+btn('info',ico('info',17),'info','加权规则'),seg('metric',{weighted:'加权热度',raw:'报道篇数'},weight?'weighted':'raw'))+
+ '<div class="measure"><b>'+fmt(a)+'</b><span>'+(weight?'分':'篇')+'</span><strong class="'+(b?kind:'flat')+'">'+(delta&&b?ico('trend',16):'')+label+'</strong><button id="compare" aria-pressed="'+compare+'" data-action="compare"><i></i>对比上期</button></div>'+
+ '<div id="plot"></div><div class="rules"><span>收录 <b>'+view.items.length+' 篇</b></span><span>有传播数据 <b>'+covered+' 篇</b></span>'+btn('info','计分规则','modelLink')+'</div></article>'
+}
+function row(r){
+ const high=r.detail.power>=85||r.score>=10
+ const label=fmt(r.score)+' 分'
+ const href='href="'+e(r.url)+'" target="_blank" rel="noopener noreferrer"'
+ return '<div class="story">'+logo(r)+'<a class="words" '+href+'><b>'+e(r.title)+'</b><span class="meta">'+e(r.source)+'<em></em>'+areas[r.region]+'<em></em>'+types[r.platform]+'</span></a><time datetime="'+e(r.publishedAt)+'">'+date(r.publishedAt)+'</time><button type="button" class="score scoreBtn '+(high?'w3':r.score>=5?'w2':'')+'" data-action="score" data-id="'+e(r.id)+'" title="查看分值明细" aria-label="'+e(r.source)+' '+label+'，查看分值明细">'+label+ico('info',13)+'</button><a class="original" '+href+'>原文链接</a></div>'
+}
+function media(){
+ const items=view.items.filter(r=>(!region||r.region===region||(region==='hktw'&&['hkmo','tw'].includes(r.region)))&&(!platform||r.platform===platform))
+ const filt=seg('area',{'':'全部',mainland:'大陆',hktw:'港澳台',overseas:'海外'},region)
+ return '<article id="reports" class="card feed">'+head('媒体动态 <small>'+items.length+' 条</small>','<div class="selectors">'+filt+'<label class="selecttype"><select id="type" aria-label="媒体类型">'+Object.entries({'':'全部类型',...types}).map(([id,t])=>'<option value="'+id+'" '+(platform===id?'selected':'')+'>'+t+'</option>').join('')+'</select>'+ico('down',14)+'</label></div>')+
+ (items.slice(0,limit).map(row).join('')||empty('当前筛选下暂无收录'))+(items.length>limit?btn('more','加载更多','more'):'')+'</article>'
+}
+function plot(){
+ clean?.()
+ clean=drawTrend($('#plot'),{...view,values:weight?view.scores:view.values,previous:weight?view.oldScores:view.previous,compare})
+}
+function render(){
+ if(!data)return
+ view=roll(data,period)
+ $('#content').innerHTML=chart()+sourceCard(view)+media()
+ plot()
+ $$('.source').forEach(el=>{
+   function show(on){
+    const arc=$('[data-slice="'+el.dataset.i+'"]')
+    if(arc)arc.style.strokeWidth=on?'31':'26'
+    $('#ringname').textContent=on?el.querySelector('span').textContent:'报道总数'
+    $('#ringvalue').textContent=on?el.querySelector('small').textContent:fmt(view.items.length)
+   }
+   el.onpointerenter=el.onfocus=()=>show(true);el.onblur=el.onpointerleave=()=>show(false)
+ })
+}
+function info(){
+ const end=Math.min(moment(data.updatedAt),moment(data.writtenAt))
+ popup('热度模型 · M1','<p>每条报道的分值由基础分、媒体权威、粉丝规模、实际浏览和转评赞构成。同稿转载再折减。得分按发表时间累加，后续互动变化会更新原发表日的得分。</p>'+
+ '<h4>媒体与账号</h4><p>每条基础 1 分。编辑权威加分为 14 ×（权威系数 ÷ 100）²。通讯社等 100，重点媒体 92，专业媒体 70，区域媒体 55，聚合来源 30。个人账号不继承所在平台的权威系数。供稿方可提供 0 至 100 的细分系数。</p>'+
+ '<h4>粉丝、浏览和互动</h4><p>采用边际递减曲线 H(x, k) = √x ÷ (√x + √k)。指标达到 k 时得到该项上限的一半。</p>'+
+ '<ul class="formula"><li>浏览 V = 7 × H(浏览量, 50,000)</li><li>粉丝 F = 5 × H(粉丝数, 100,000) × (1 − V / 10)</li><li>互动 I = 10 × H(4 × 转发 + 2 × 评论 + 点赞, 500)</li></ul>'+
+ '<p>浏览量越高，粉丝规模的额外贡献越小。未采集的指标不加分。相同链接计一次，同稿第 n 次转载乘以 0.55 ÷ √n。</p>'+
+ '<h4>如何看趋势</h4><p>蓝线为本期，虚线为紧邻的上一周期。上期少于 5 篇时只显示绝对差。来源分布按篇数统计。分值衡量样本的传播强度，系数为初始设定，尚未用长期数据校准。数据截至 '+date(new Date(end).toISOString())+'。</p>')
+}
+const counterNames={followers:'粉丝',views:'浏览',reposts:'转发',comments:'评论',likes:'点赞'}
+const originNames={counter:'供稿指标',archive:'历史快照',summary:'供稿摘要'}
+function breakdown(id){
+ const r=data.reports.find(item=>item.id===id)
+ if(!r)return
+ const d=r.detail
+ const rows=[['基础',1],['媒体权威',d.parts.authority],['粉丝规模',d.parts.audience],['实际浏览',d.parts.exposure],['转评赞',d.parts.engagement]]
+ const observed=Object.keys(d.counts).length
+ const counters=Object.keys(counterNames).map(k=>'<div><span>'+counterNames[k]+'</span><b>'+(d.counts[k]===undefined?'未采集':(d.basis[k]==='summary'&&k==='followers'?'约 ':'')+fmt(d.counts[k]))+'</b><small>'+(originNames[d.basis[k]]||'')+'</small></div>').join('')
+ const evidence=d.observedAt?'供稿采样时间 '+date(d.observedAt):''
+ popup('分值明细','<div class="score-head"><strong>'+fmt(r.score)+' 分</strong><span>'+e(r.kind)+' · 权威系数 '+fmt(d.power)+'</span></div><p>'+e(r.title)+'</p><div class="parts">'+rows.map(([label,v])=>'<div><span>'+label+'</span><b>'+fmt(v)+'</b></div>').join('')+'</div>'+
+ (d.replica?'<p class="hint">同稿第 '+d.replica+' 次转载，合计乘以 '+d.discount.toFixed(3)+'。</p>':'')+
+ '<h4>指标覆盖 · '+observed+' / 5</h4><div class="counters">'+counters+'</div>'+
+ '<p class="hint">'+(evidence?evidence+'。':'')+(Object.values(d.basis).includes('archive')?'历史快照采自 12 月 21 日 14 时段。':'')+'转发、评论、点赞按 4、2、1 计入。未采集项不加分，实际传播可能被低估。各项独立四舍五入。</p>'+
+ '<div class="score-actions">'+btn('info','完整公式','light')+'<a class="primary" target="_blank" rel="noopener noreferrer" href="'+e(r.url)+'">原文链接</a></div>')
+}
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-action]');if(!b)return
+ const {action,key}=b.dataset
+ if(action==='metric'){weight=key==='weighted';$('#trends').outerHTML=chart();plot()}
+ if(action==='compare'){compare=!compare;b.setAttribute('aria-pressed',compare);plot()}
+ if(action==='area'){region=key;limit=24;$('#reports').outerHTML=media()}
+ if(action==='more'){limit+=24;$('#reports').outerHTML=media()}
+ if(action==='refresh')load(true)
+ if(action==='close')dialog.close()
+ if(action==='info')info()
+ if(action==='score')breakdown(b.dataset.id)
+ if(action==='sources')sources()
+})
+document.addEventListener('change',ev=>{
+ if(ev.target.id==='type'){platform=ev.target.value;limit=24;$('#reports').outerHTML=media()}
+ if(ev.target.id==='period'){period=ev.target.value;limit=24;render()}
+})
+dialog.onclick=ev=>{if(ev.target===dialog)dialog.close()}
+function nav(){
+ const page=['#reports','#sources'].includes(location.hash)?location.hash:'#trends'
+ $$('nav a').forEach(a=>a.hash===page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))
+}
+addEventListener('hashchange',nav);nav()
+function notice(s){
+ $('#notice').textContent=s;$('#notice').classList.add('on');setTimeout(()=>$('#notice').classList.remove('on'),2200)
+}
+async function load(loud=false){
+ if(loading)return
+ loading=true;$('#refresh').classList.add('spin')
+ try{
+  let next
+  if(!data){next=JSON.parse(document.getElementById('snapshot').textContent)}
+  else {
+   if(location.protocol==='file:'){if(loud)notice('当前为本地快照');return}
+   const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),18000)
+   try{
+    const res=await fetch('./index.html?v='+Math.floor(Date.now()/60000),{cache:'no-store',signal:ctrl.signal})
+    if(!res.ok)throw Error('HTTP '+res.status)
+    const html=await res.text(),tag='<script id="snapshot" type="application/json">',start=html.indexOf(tag)
+    if(start<0)throw Error('Missing snapshot')
+    const end=html.indexOf('<'+'/script>',start+tag.length)
+    next=JSON.parse(html.slice(start+tag.length,end))
+    if(Date.parse(next.writtenAt)<Date.parse(data.writtenAt))return
+   }finally{clearTimeout(timer)}
+  }
+  if(next.version!==3||next.model!=='M1'||!Array.isArray(next.reports)||!next.reports.every(r=>/^https?:\/\//i.test(r.url)&&Number.isFinite(r.score)&&r.score>0&&r.detail?.counts))throw Error()
+  const first=!data,changed=first||JSON.stringify(data)!==JSON.stringify(next)
+  if(changed){
+   const prev=data;data=next;try{render()}catch(err){data=prev;throw err}
+   if(first&&['#reports','#sources','#trends'].includes(location.hash))$(location.hash)?.scrollIntoView()
+  }
+  $('#sync').textContent='更新于 '+date(next.writtenAt)
+  $('#warn').hidden=true
+  if(loud)notice(changed?'已同步最新报道':'已是最新快照')
+ }catch(error){
+  console.warn(error.message)
+  $('#warn').textContent=data?'同步暂时中断，保留上次快照。稍后自动重试。':'数据暂时无法加载，稍后自动重试。';$('#warn').hidden=false
+  if(!data)$('#sync').textContent='等待同步'
+ }finally{loading=false;$('#refresh').classList.remove('spin')}
+}
+load()
+const poll=()=>{if(!document.hidden)load()}
+setInterval(poll,60000);document.addEventListener('visibilitychange',poll)
+
+</script></body></html>
