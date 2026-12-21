@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta name="pulse-snapshot" content="0874cd90c43eef57dff431884342c2dc6a163f845cb501eb897f789d500e388a">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="pulse-scope" content="beijing-today"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f5f6f8"><meta name="robots" content="noindex,nofollow">
 <title>ACCA演讲舆情</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiIiB4Mj0iLjg4IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzEzYWFmZiIvPjxzdG9wIG9mZnNldD0iLjk2IiBzdG9wLWNvbG9yPSIjMTY1MmZhIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTIiIGZpbGw9InVybCgjYikiLz48cGF0aCBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGQ9Ik04IDE5djNtNi05djE0bTYtMTl2MjRtNi0xOHYxMm02LTh2MyIvPjwvc3ZnPg0K"><style>*{box-sizing:border-box}
@@ -41,6 +41,13 @@ html{scroll-padding-top:92px}.top{height:65px}.tools{gap:6px}.heading{margin:28p
 .modelLink{font-size:.84rem;color:var(--blue);font-weight:550}.scoreBtn{gap:6px;padding:7px 9px;border-radius:9px;font-size:.86rem}.scoreBtn:hover{box-shadow:inset 0 0 0 1px #2486ff55;background:#eaf4ff;color:var(--blue)}.scoreBtn svg{opacity:.85}.original:hover{text-decoration:underline}.score-head,.score-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.score-head strong{font-size:1.75rem;letter-spacing:-.04em}.score-head span{font-size:.88rem;color:var(--sub)}.parts,.counters{display:grid;gap:6px;text-align:center;grid-template-columns:repeat(5,minmax(0,1fr));margin:15px 0}.parts>div,.counters>div{display:grid;gap:6px;align-content:start;min-width:0}.parts>div{padding:12px 3px;background:var(--wash);border-radius:10px}.parts span,.counters span{font-size:.84rem;color:var(--sub)}.parts b,.counters b{font-weight:600;font-size:.94rem;font-variant-numeric:tabular-nums}.counters b{overflow-wrap:anywhere}.counters small{font-size:.74rem}.score-actions{margin:17px 0 0}.primary{display:inline-flex}.formula{margin:14px 0;padding:13px 18px 13px 30px;background:var(--wash);border-radius:12px;font-size:.92rem;line-height:1.9}.story .words{display:block}.story .words:hover{color:var(--blue)}
 @media(max-width:600px){.parts{grid-template-columns:repeat(3,1fr)}.counters{grid-template-columns:1fr;text-align:left}.counters>div{grid-template-columns:1fr 1.5fr 1fr}.counters small{text-align:right}.story .score{padding:5px 8px;gap:5px}.rules{gap:8px}.modelLink{font-size:.75rem}}
 
+
+#todayStamp{font-size:.9rem;color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}
+.noTrend,.awaiting{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--sub);font-size:.9rem}
+.noTrend{flex:1;min-height:160px;margin:16px 0 4px;border-radius:14px;background:linear-gradient(#f5f8fc,#fafbfd)}
+.noTrend svg,.awaiting svg{color:#7093bc}
+.awaiting{grid-column:1/-1;min-height:260px}
+@media(max-width:500px){#todayStamp{font-size:.79rem}.heading{flex-wrap:wrap}}
 </style>
 
 </head><body>
@@ -51,7 +58,7 @@ html{scroll-padding-top:92px}.top{height:65px}.tools{gap:6px}.heading{margin:28p
 </div></header>
 <main class="wrap" id="home">
 <div class="heading"><h1>ACCA演讲舆情</h1>
-<div class="actions"><label class="period"><i data-ico="calendar"></i><select id="period" aria-label="统计周期"><option value="24h">近 24 小时</option><option selected value="7d">近 7 天</option><option value="30d">近 30 天</option></select><i data-ico="down"></i></label></div></div>
+<div class="actions" id="todayStamp">今日</div></div>
 <div role="status" id="warn" hidden></div>
 <div id="content" class="grid"></div>
 <noscript>请开启 JavaScript 查看趋势和报道。</noscript>
@@ -137,10 +144,9 @@ html{scroll-padding-top:92px}.top{height:65px}.tools{gap:6px}.heading{margin:28p
     return selected.map(i => labels[i]);
   }
 
-  window.drawTrend = function drawTrend(el, { values = [], labels = [], previous = [], compare = false, events = [] }) {
+  window.drawTrend = function drawTrend(el, { values = [], labels = [], events = [] }) {
     instances.get(el)?.();
     const last = values.length - 1;
-    const showPrevious = compare && previous.length === values.length;
     const names = values.map((_, i) => String(labels[i] ?? i + 1));
     const notes = new Map();
     for (const { index, title } of events) {
@@ -174,20 +180,19 @@ html{scroll-padding-top:92px}.top{height:65px}.tools{gap:6px}.heading{margin:28p
       div(row, { color: '#536982', flex: '1' }, name);
       return div(row, { fontWeight: '650', fontSize: '14px', marginLeft: '9px' });
     }
-    const current = tipRow('本期', blue);
-    const past = showPrevious && tipRow('上期', '#aabbd2');
+    const current = tipRow('该时段', blue);
     const note = div(tip, {
       color: '#344d6b', marginTop: '7px', paddingTop: '7px', borderTop: '1px solid #eef2f8',
       WebkitLineClamp: '3', WebkitBoxOrient: 'vertical', overflow: 'hidden'
     });
-    let width, height, x0, x1, points, marker, guide, oldMarker;
+    let width, height, x0, x1, points, marker, guide;
     let active = last, visible = false, disposed = false;
 
     function describe(i) {
       host.setAttribute('aria-valuenow', i + 1);
       host.setAttribute('aria-valuetext', [
-        names[i], '本期 ' + format.format(values[i]),
-        showPrevious && '上期 ' + format.format(previous[i]), notes.get(i)
+        names[i], '该时段 ' + format.format(values[i]),
+        notes.get(i)
       ].filter(Boolean).join('，'));
     }
 
@@ -201,10 +206,8 @@ html{scroll-padding-top:92px}.top{height:65px}.tools{gap:6px}.heading{margin:28p
       guide.setAttribute('visibility', 'visible');
       guide.setAttribute('transform', 'translate(' + p.x + ',0)');
       marker.setAttribute('cy', p.y);
-      if (oldMarker) oldMarker.setAttribute('cy', p.oldY);
       stamp.textContent = names[i];
       current.textContent = format.format(values[i]);
-      if (past) past.textContent = format.format(previous[i]);
       note.style.display = notes.has(i) ? '-webkit-box' : 'none';
       note.textContent = notes.get(i) || '';
       Object.assign(tip.style, {
@@ -245,7 +248,7 @@ html{scroll-padding-top:92px}.top{height:65px}.tools{gap:6px}.heading{margin:28p
         svg(chart, 'text', { ...text, x: width / 2, y: height / 2, 'text-anchor': 'middle' }, '暂无数据');
         return;
       }
-      const series = showPrevious ? values.concat(previous) : values;
+      const series = values;
       const marks = ticks(series.reduce((a, b) => Math.max(a, b), 0), series.every(Number.isInteger));
       const top = 13, bottom = height - (compact ? 29 : 32);
       const y = v => bottom - (bottom - top) * (v / marks[marks.length - 1]);
@@ -253,7 +256,7 @@ html{scroll-padding-top:92px}.top{height:65px}.tools{gap:6px}.heading{margin:28p
       x0 = Math.max(26, ...yText.map(s => Math.ceil(s.length * fontSize * 0.65) + 14));
       x1 = width - 13;
       const x = i => last ? x0 + i * (x1 - x0) / last : (x0 + x1) / 2;
-      points = values.map((v, i) => ({ x: x(i), y: y(v), oldY: showPrevious ? y(previous[i]) : 0 }));
+      points = values.map((v, i) => ({ x: x(i), y: y(v) }));
       const defs = svg(chart, 'defs', {});
       const fill = svg(defs, 'linearGradient', {
         id: id + '-area', gradientUnits: 'userSpaceOnUse', x1: 0, x2: 0, y1: top, y2: bottom
@@ -291,13 +294,6 @@ html{scroll-padding-top:92px}.top{height:65px}.tools{gap:6px}.heading{margin:28p
           d: path + ' L' + x1 + ',' + bottom + ' H' + x0 + ' Z', fill: 'url(#' + id + '-area)'
         });
       }
-      if (showPrevious) {
-        if (!last) svg(chart, 'circle', { cx: x(0), cy: points[0].oldY, r: 4, fill: '#b5c5da' });
-        svg(chart, 'path', {
-          ...line, d: curve(points.map(p => ({ x: p.x, y: p.oldY }))),
-          stroke: '#b5c5da', 'stroke-width': 2, 'stroke-dasharray': '5 5'
-        });
-      }
       svg(chart, 'path', { ...line, d: path, stroke: blue, 'stroke-width': 3 });
       for (const i of notes.keys()) {
         if (i !== last) svg(chart, 'circle', {
@@ -309,7 +305,6 @@ html{scroll-padding-top:92px}.top{height:65px}.tools{gap:6px}.heading{margin:28p
       svg(chart, 'circle', { ...end, r: 5.4, fill: blue, stroke: '#fff', 'stroke-width': 2.2 });
       guide = svg(chart, 'g', { visibility: 'hidden' });
       svg(guide, 'line', { x1: 0, x2: 0, y1: top, y2: bottom, stroke: '#83b9fa', 'stroke-dasharray': '3 3' });
-      if (showPrevious) oldMarker = svg(guide, 'circle', { r: 4, fill: '#b5c5da', stroke: '#fff', 'stroke-width': 1.5 });
       marker = svg(guide, 'circle', { r: 5.4, fill: blue, stroke: '#fff', 'stroke-width': 2.2 });
       if (visible) highlight(active, true);
     }
@@ -413,7 +408,7 @@ function seg(action,items,active){
 }
 const head=(str,extra='')=>'<div class="cardhead"><h2>'+str+'</h2>'+extra+'</div>';
 function sourceCard(w){
- const list=[...w.sources].sort((a,b)=>b.value-a.value),total=sum(w.values);
+ const list=[...w.sources].sort((a,b)=>b.value-a.value),total=w.items.length;
  const group=list.length>5?list.slice(0,4).concat({name:'其他来源',value:sum(list.slice(4).map(v=>v.value))}):list;
  let off=0;
  const arcs=group.map(({value},i)=>{
@@ -435,41 +430,47 @@ function popup(title,body){
  dialog.scrollTop=0;
 }
 function sources(){
- const w=view,t=sum(w.values);
+ const w=view,t=w.items.length;
  popup('来源分布',[...w.sources].sort((a,b)=>b.value-a.value).map((s,i)=>'<div class="distributionLine"><b>'+e(s.name)+'</b><span>'+fmt(s.value)+' 条 · '+(t?fmt(Math.round(s.value/t*1000)/10):0)+'%</span><div><i style="width:'+(t?100*s.value/t:0)+'%;background:'+colors[i%colors.length]+'"></i></div></div>').join('')||empty('暂无来源'))
 }
 const dialog=$('dialog'),empty=s=>'<p class="empty">'+s+'</p>'
-let data,view,period=$('#period').value,region='',platform='',weight=true,compare=true,clean,loading=false,limit=24
+let data,view,region='',platform='',weight=true,clean,loading=false,limit=24
 const moment=s=>Date.parse(s)
-function roll(d,p){
- const end=moment(d.updatedAt)
- const n=p==='24h'?24:p==='7d'?7:30,step=p==='24h'?3600000:86400000
- const bin=()=>Array(n).fill(0), current=bin(),prior=bin(),scores=bin(),oldScores=bin(),items=[],counts=new Map(),highlights=new Map()
- const labels=current.map((_,i)=>{const stamp=date(new Date(end-(n-i-1)*step).toISOString());return n===24?stamp.slice(6):stamp.slice(0,5)})
+const dayMs=86400000,hourMs=3600000
+function beijingStart(now=Date.now()){
+ return Math.floor((now+8*hourMs)/dayMs)*dayMs-8*hourMs
+}
+function roll(d,now=Date.now()){
+ const start=beijingStart(now),end=Math.min(moment(d.updatedAt),now)
+ const fresh=end>=start,n=fresh?Math.max(1,Math.ceil((end-start)/hourMs)):0
+ const values=Array(n).fill(0),scores=Array(n).fill(0),items=[],counts=new Map(),highlights=new Map()
+ const labels=values.map((_,i)=>date(new Date(Math.min(start+(i+1)*hourMs,end)).toISOString()).slice(6))
+ let undatedHour=0
  for(const r of d.reports){
-  const diff=end-moment(r.publishedAt),k=Math.floor(diff/step)
-  if(diff<0||k>=2*n)continue
-  const i=n-1-k%n
-  if(k>=n){prior[i]++;oldScores[i]+=r.score;continue}
-  current[i]++;scores[i]+=r.score;items.push(r)
+  const t=moment(r.publishedAt)
+  if(!fresh||!Number.isFinite(t)||t<start||t>=start+dayMs||r.precision==='unknown')continue
+  if(r.precision!=='day'&&t>end)continue
+  items.push(r)
   const group=types[r.platform]
   counts.set(group,(counts.get(group)||0)+1)
+  if(r.precision==='day'){undatedHour++;continue}
+  const i=Math.max(0,Math.ceil((t-start)/hourMs)-1)
+  values[i]++;scores[i]+=r.score
   if(r.score>=5&&(!highlights.has(i)||highlights.get(i).score<r.score))highlights.set(i,r)
  }
  const events=Array.from(highlights,([index,r])=>({index,title:r.kind+' · '+r.score+' 分 · '+r.title}))
  const sources=Array.from(counts,([name,value])=>({name,value}))
- const w=d.windows?.[p]
- return {values:w?.values??current,previous:w?.previous??prior,scores:scores.map(x=>+x.toFixed(2)),oldScores:oldScores.map(x=>+x.toFixed(2)),items,labels:w?.labels??labels,sources:w?.sources??sources,events}
+ return {start,end,fresh,values,scores:scores.map(x=>+x.toFixed(2)),items,labels,sources,events,undatedHour}
 }
 function chart(){
- const v=weight?view.scores:view.values,prev=weight?view.oldScores:view.previous
- const a=+sum(v).toFixed(2),b=+sum(prev).toFixed(2),delta=+(a-b).toFixed(2)
+ const total=weight?sum(view.items.map(r=>r.score)):view.items.length
  const covered=view.items.filter(r=>Object.keys(r.detail.counts).length).length
- const kind=delta===0?'flat':delta>0?'up':'fall'
- const label=!b?'上期无收录':delta===0?'持平':sum(view.previous)<5?'较上期 '+(delta>0?'+':'−')+fmt(Math.abs(delta))+(weight?' 分':' 篇'):(delta>0?'上升 ':'下降 ')+fmt(Math.round(Math.abs(delta/b)*1000)/10)+'%'
- return '<article class="card trend" id="trends">'+head('热度趋势'+btn('info',ico('info',17),'info','加权规则'),seg('metric',{weighted:'加权热度',raw:'报道篇数'},weight?'weighted':'raw'))+
- '<div class="measure"><b>'+fmt(a)+'</b><span>'+(weight?'分':'篇')+'</span><strong class="'+(b?kind:'flat')+'">'+(delta&&b?ico('trend',16):'')+label+'</strong><button id="compare" aria-pressed="'+compare+'" data-action="compare"><i></i>对比上期</button></div>'+
- '<div id="plot"></div><div class="rules"><span>收录 <b>'+view.items.length+' 篇</b></span><span>有传播数据 <b>'+covered+' 篇</b></span>'+btn('info','计分规则','modelLink')+'</div></article>'
+ const untimed=view.undatedHour?'<span>'+view.undatedHour+' 篇仅计入总量</span>':''
+ const blank=!view.items.length?'截至 '+view.labels.at(-1)+' 暂无收录':view.undatedHour===view.items.length?'暂无具体发布时间':''
+ return '<article class="card trend" id="trends">'+head('今日趋势'+btn('info',ico('info',17),'info','加权规则'),seg('metric',{weighted:'加权热度',raw:'报道篇数'},weight?'weighted':'raw'))+
+ '<div class="measure"><b>'+fmt(total)+'</b><span>'+(weight?'分':'篇')+'</span></div>'+
+ (blank?'<div class="noTrend">'+ico('clock',24)+blank+'</div>':'<div id="plot"></div>')+
+ '<div class="rules"><span>收录 <b>'+view.items.length+' 篇</b></span><span>有传播数据 <b>'+covered+' 篇</b></span>'+untimed+btn('info','计分规则','modelLink')+'</div></article>'
 }
 function row(r){
  const high=r.detail.power>=85||r.score>=10
@@ -481,15 +482,24 @@ function media(){
  const items=view.items.filter(r=>(!region||r.region===region||(region==='hktw'&&['hkmo','tw'].includes(r.region)))&&(!platform||r.platform===platform))
  const filt=seg('area',{'':'全部',mainland:'大陆',hktw:'港澳台',overseas:'海外'},region)
  return '<article id="reports" class="card feed">'+head('媒体动态 <small>'+items.length+' 条</small>','<div class="selectors">'+filt+'<label class="selecttype"><select id="type" aria-label="媒体类型">'+Object.entries({'':'全部类型',...types}).map(([id,t])=>'<option value="'+id+'" '+(platform===id?'selected':'')+'>'+t+'</option>').join('')+'</select>'+ico('down',14)+'</label></div>')+
- (items.slice(0,limit).map(row).join('')||empty('当前筛选下暂无收录'))+(items.length>limit?btn('more','加载更多','more'):'')+'</article>'
+ (items.slice(0,limit).map(row).join('')||empty(view.items.length?'当前筛选下暂无收录':'今日暂无报道'))+(items.length>limit?btn('more','加载更多','more'):'')+'</article>'
 }
 function plot(){
  clean?.()
- clean=drawTrend($('#plot'),{...view,values:weight?view.scores:view.values,previous:weight?view.oldScores:view.previous,compare})
+ const el=$('#plot')
+ clean=el?drawTrend(el,{...view,values:weight?view.scores:view.values}):undefined
 }
 function render(){
  if(!data)return
- view=roll(data,period)
+ view=roll(data)
+ const day=new Date(view.start+8*hourMs)
+ $('#todayStamp').textContent='今日 · '+(day.getUTCMonth()+1)+'月'+day.getUTCDate()+'日'
+ if(dialog.open)dialog.close()
+ if(!view.fresh){
+  clean?.();clean=undefined
+  $('#content').innerHTML='<article class="card awaiting" role="status">'+ico('clock',26)+'等待今日首批数据</article>'
+  return
+ }
  $('#content').innerHTML=chart()+sourceCard(view)+media()
  plot()
  $$('.source').forEach(el=>{
@@ -509,12 +519,12 @@ function info(){
  '<h4>粉丝、浏览和互动</h4><p>采用边际递减曲线 H(x, k) = √x ÷ (√x + √k)。指标达到 k 时得到该项上限的一半。</p>'+
  '<ul class="formula"><li>浏览 V = 7 × H(浏览量, 50,000)</li><li>粉丝 F = 5 × H(粉丝数, 100,000) × (1 − V / 10)</li><li>互动 I = 10 × H(4 × 转发 + 2 × 评论 + 点赞, 500)</li></ul>'+
  '<p>浏览量越高，粉丝规模的额外贡献越小。未采集的指标不加分。相同链接计一次，同稿第 n 次转载乘以 0.55 ÷ √n。</p>'+
- '<h4>如何看趋势</h4><p>蓝线为本期，虚线为紧邻的上一周期。上期少于 5 篇时只显示绝对差。来源按供稿分类统计。日期为各时段的截止日，缺少具体时间的报道按供稿的占位时间分组。分值衡量样本的传播强度，系数为初始设定，尚未用长期数据校准。数据截至 '+date(new Date(end).toISOString())+'。</p>')
+ '<h4>如何看趋势</h4><p>按北京时间从今日零点起统计。横轴标注各时段截止时间，每个点显示该时段新增报道的分值或篇数。仅有发布日期的报道计入当天总量和来源，曲线只统计有明确时刻的报道。分值衡量样本的传播强度，系数为初始设定，尚未用长期数据校准。数据截至 '+date(new Date(end).toISOString())+'。</p>')
 }
 const counterNames={followers:'粉丝',views:'浏览',reposts:'转发',comments:'评论',likes:'点赞'}
 const originNames={counter:'供稿指标'}
 function breakdown(id){
- const r=data.reports.find(item=>item.id===id)
+ const r=view.items.find(item=>item.id===id)
  if(!r)return
  const d=r.detail
  const rows=[['基础',1],['媒体权威',d.parts.authority],['粉丝规模',d.parts.audience],['实际浏览',d.parts.exposure],['转评赞',d.parts.engagement]]
@@ -531,7 +541,6 @@ document.addEventListener('click',ev=>{
  const b=ev.target.closest('[data-action]');if(!b)return
  const {action,key}=b.dataset
  if(action==='metric'){weight=key==='weighted';$('#trends').outerHTML=chart();plot()}
- if(action==='compare'){compare=!compare;b.setAttribute('aria-pressed',compare);plot()}
  if(action==='area'){region=key;limit=24;$('#reports').outerHTML=media()}
  if(action==='more'){limit+=24;$('#reports').outerHTML=media()}
  if(action==='refresh')load(true)
@@ -542,7 +551,6 @@ document.addEventListener('click',ev=>{
 })
 document.addEventListener('change',ev=>{
  if(ev.target.id==='type'){platform=ev.target.value;limit=24;$('#reports').outerHTML=media()}
- if(ev.target.id==='period'){period=ev.target.value;limit=24;render()}
 })
 dialog.onclick=ev=>{if(ev.target===dialog)dialog.close()}
 function nav(){
@@ -574,7 +582,7 @@ async function load(loud=false){
   }
   if(data&&moment(next.updatedAt)<moment(data.updatedAt))throw Error('Older snapshot')
   if(next.version!==3||next.model!=='M1'||!Array.isArray(next.reports)||!next.reports.every(r=>/^https?:\/\//i.test(r.url)&&Number.isFinite(r.score)&&r.score>0&&r.detail?.counts))throw Error()
-  const first=!data,changed=first||JSON.stringify(data)!==JSON.stringify(next)
+  const first=!data,changed=first||view?.start!==beijingStart()||JSON.stringify(data)!==JSON.stringify(next)
   if(changed){
    const prev=data;data=next;try{render()}catch(err){data=prev;throw err}
    if(first&&['#reports','#sources','#trends'].includes(location.hash))$(location.hash)?.scrollIntoView()
@@ -589,7 +597,17 @@ async function load(loud=false){
  }finally{loading=false;$('#refresh').classList.remove('spin')}
 }
 load()
-const poll=()=>{if(!document.hidden)load()}
+function checkDay(){
+ if(data&&view?.start!==beijingStart()){
+  region=platform='';limit=24;render()
+ }
+}
+function midnight(){
+ const now=Date.now()
+ setTimeout(()=>{checkDay();midnight()},beijingStart(now)+dayMs-now+20)
+}
+midnight()
+const poll=()=>{if(!document.hidden){checkDay();load()}}
 setInterval(poll,60000);document.addEventListener('visibilitychange',poll)
 
 </script></body></html>
