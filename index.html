@@ -83,7 +83,7 @@ html{scroll-padding-top:92px}.top{height:65px}.tools{gap:6px}.heading{margin:28p
 </div></header>
 <main class="wrap" id="home">
 <div class="heading"><h1>ACCA演讲舆情</h1>
-<div class="actions"><label class="period"><i data-ico="calendar"></i><select id="period" aria-label="统计时段" autocomplete="off"><option value="today">今天</option><option value="24h" selected>近 24 小时</option><option value="3d">近 3 天</option><option value="7d">近 7 天</option></select><i data-ico="down"></i></label></div></div>
+<div class="actions"><label class="period"><i data-ico="calendar"></i><select id="period" aria-label="统计时段" autocomplete="off"><option value="today">今天</option><option value="24h" selected>近 24 小时</option><option value="3d">近 3 天</option><option value="7d">近 7 天</option><option value="15d">近 15 天</option></select><i data-ico="down"></i></label></div></div>
 <div role="status" id="warn" hidden></div>
 <div id="content" class="grid"></div>
 <noscript>请开启 JavaScript 查看趋势和报道。</noscript>
@@ -174,7 +174,7 @@ html{scroll-padding-top:92px}.top{height:65px}.tools{gap:6px}.heading{margin:28p
     const last = values.length - 1;
     const showPrevious = compare && previous.length === values.length;
     const names = values.map((_, i) => String(labels[i] ?? i + 1));
-    const daily = key === '3d' || key === '7d' || key === '30d';
+    const daily = /^\d+d$/.test(key);
     const metric = weighted ? '热度' : '篇数';
     const currentName = (daily ? '当日' : '该时段') + metric;
     const previousName = i => (previousLabels[i] || '同期') + ' ' + metric;
@@ -485,7 +485,7 @@ const dayMs=86400000,hourMs=3600000
 function beijingStart(now=Date.now()){
  return Math.floor((now+8*hourMs)/dayMs)*dayMs-8*hourMs
 }
-const ranges={today:'今天','24h':'近 24 小时','3d':'近 3 天','7d':'近 7 天'}
+const ranges={today:'今天','24h':'近 24 小时','3d':'近 3 天','7d':'近 7 天','15d':'近 15 天'}
 function visibleEdition(source,now=Date.now()){
  const stage=source.prepared
  if(!stage||now<moment(stage.target))return source
@@ -508,7 +508,7 @@ function roll(d,now=Date.now(),key=period){
  const current=currentRange(d,now,key)
  const {start,end,labels}=current
  const n=labels.length,previous=Array(n).fill(0),oldScores=Array(n).fill(0)
- const today=key==='today',daily=key==='3d'||key==='7d'||key==='30d',step=today||key==='24h'?hourMs:dayMs
+ const today=key==='today',daily=/^\d+d$/.test(key),step=today||key==='24h'?hourMs:dayMs
  const offset=today?dayMs:daily?n*dayMs:end-start,priorStart=start-offset,priorEnd=end-offset
  const stamp=t=>date(new Date(t).toISOString())
  const previousLabels=labels.map((_,i)=>daily?stamp(priorStart+i*dayMs).slice(0,5):stamp(Math.min(priorEnd,priorStart+(i+1)*step)))
@@ -709,7 +709,7 @@ function info(){
  '<h4>粉丝、浏览和互动</h4><p>采用边际递减曲线 H(x, k) = √x ÷ (√x + √k)。指标达到 k 时得到该项上限的一半。</p>'+
  '<ul class="formula"><li>浏览 V = 7 × H(浏览量, 50,000)</li><li>粉丝 F = 5 × H(粉丝数, 100,000) × (1 − V / 10)</li><li>互动 I = 10 × H(4 × 转发 + 2 × 评论 + 点赞, 500)</li></ul>'+
  '<p>浏览量越高，粉丝规模的额外贡献越小。未采集的指标不加分。相同链接计一次，同稿第 n 次转载乘以 0.55 ÷ √n。</p>'+
- '<h4>如何看趋势</h4><p>蓝色实线为本期，灰色虚线为同期。今天按北京时间与昨天同一时段比较。近 3 天及近 7 天按北京时间自然日统计，当天截至最新数据，同期最后一天采用相同截止时刻。近 24 小时按小时滚动。涨跌幅按本期与同期之差除以同期计算，基数为零时显示新增量。'+editionLabel(data)+'。</p>')
+ '<h4>如何看趋势</h4><p>蓝色实线为本期，灰色虚线为同期。今天按北京时间与昨天同一时段比较。近 3 天、近 7 天及近 15 天按北京时间自然日统计，当天截至最新数据，同期最后一天采用相同截止时刻。近 24 小时按小时滚动。涨跌幅按本期与同期之差除以同期计算，基数为零时显示新增量。'+editionLabel(data)+'。</p>')
 }
 const counterNames={followers:'粉丝',views:'浏览',reposts:'转发',comments:'评论',likes:'点赞'}
 const originNames={counter:'供稿指标'}
