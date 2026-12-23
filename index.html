@@ -489,7 +489,7 @@ function editionLabel(d){
  return d.observedAt?date(d.updatedAt).slice(6)+' 版 · 采集至 '+date(d.observedAt).slice(6):'数据截至 '+date(d.updatedAt)
 }
 // Editorial eligibility is independent of audience size and engagement.
-const excludedComments=new Set(['r-x-qv5s7-1223','r-x-babgi-1222','r-x-enigema-b-1222','r-x-enigema-a-1222','r-x-mbauwens-1222','r-x-kaptonia-1222','r-x-hepin-1220','r-x-retune-1219','r-x-owmio-1218','r-x-dott-1218','r-x-newbeeyu-1218','r-x-zq-1217','r-guba-1220'])
+const excludedComments=new Set(['r-x-qv5s7-1223','r-x-babgi-1222','r-x-enigema-b-1222','r-x-enigema-a-1222','r-x-mbauwens-1222','r-x-kaptonia-1222','r-x-hepin-1220','r-x-retune-1219','r-x-owmio-1218','r-x-dott-1218','r-x-newbeeyu-1218','r-x-zq-1217'])
 function admitted(r){
  if(excludedComments.has(r.id))return false
  if(r.platform!=='social')return true
