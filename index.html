@@ -169,11 +169,15 @@ html{scroll-padding-top:92px}.top{height:65px}.tools{gap:6px}.heading{margin:28p
     return selected.map(i => labels[i]);
   }
 
-  window.drawTrend = function drawTrend(el, { values = [], labels = [], previous = [], compare = false, previousLabels = [], events = [] }) {
+  window.drawTrend = function drawTrend(el, { values = [], labels = [], previous = [], compare = false, previousLabels = [], events = [], key = '24h', weighted = true }) {
     instances.get(el)?.();
     const last = values.length - 1;
     const showPrevious = compare && previous.length === values.length;
     const names = values.map((_, i) => String(labels[i] ?? i + 1));
+    const daily = key === '3d' || key === '7d' || key === '30d';
+    const metric = weighted ? '热度' : '篇数';
+    const currentName = (daily ? '当日' : '该时段') + metric;
+    const previousName = i => (previousLabels[i] || '同期') + ' ' + metric;
     const notes = new Map();
     for (const { index, title } of events) {
       if (!Number.isInteger(index) || index < 0 || index > last || !title) continue;
@@ -203,10 +207,11 @@ html{scroll-padding-top:92px}.top{height:65px}.tools{gap:6px}.heading{margin:28p
     function tipRow(name, color) {
       const row = div(tip, { display: 'flex', alignItems: 'center', gap: '7px', marginTop: '4px' });
       div(row, { width: '7px', height: '7px', borderRadius: '50%', background: color });
-      div(row, { color: '#536982', flex: '1' }, name);
-      return div(row, { fontWeight: '650', fontSize: '14px', marginLeft: '9px' });
+      const label = div(row, { color: '#536982', flex: '1' }, name);
+      const value = div(row, { fontWeight: '650', fontSize: '14px', marginLeft: '9px' });
+      return {label, value};
     }
-    const current = tipRow('本期', blue);
+    const current = tipRow(currentName, blue);
     const past = showPrevious && tipRow('同期', '#aabbd2');
     const note = div(tip, {
       color: '#344d6b', marginTop: '7px', paddingTop: '7px', borderTop: '1px solid #eef2f8',
@@ -218,8 +223,8 @@ html{scroll-padding-top:92px}.top{height:65px}.tools{gap:6px}.heading{margin:28p
     function describe(i) {
       host.setAttribute('aria-valuenow', i + 1);
       host.setAttribute('aria-valuetext', [
-        names[i], '本期 ' + format.format(values[i]),
-        showPrevious && '同期 ' + format.format(previous[i]), notes.get(i)
+        names[i], currentName + ' ' + format.format(values[i]),
+        showPrevious && previousName(i) + ' ' + format.format(previous[i]), notes.get(i)
       ].filter(Boolean).join('，'));
     }
 
@@ -234,9 +239,12 @@ html{scroll-padding-top:92px}.top{height:65px}.tools{gap:6px}.heading{margin:28p
       guide.setAttribute('transform', 'translate(' + p.x + ',0)');
       marker.setAttribute('cy', p.y);
       if (oldMarker) oldMarker.setAttribute('cy', p.oldY);
-      stamp.textContent = showPrevious && previousLabels[i] ? names[i]+' / '+previousLabels[i] : names[i];
-      current.textContent = format.format(values[i]);
-      if (past) past.textContent = format.format(previous[i]);
+      stamp.textContent = names[i];
+      current.value.textContent = format.format(values[i]);
+      if (past) {
+        past.label.textContent = previousName(i);
+        past.value.textContent = format.format(previous[i]);
+      }
       note.style.display = notes.has(i) ? '-webkit-box' : 'none';
       note.textContent = notes.get(i) || '';
       Object.assign(tip.style, {
@@ -669,7 +677,7 @@ function media(){
 function plot(){
  clean?.()
  const el=$('#plot')
- clean=el?drawTrend(el,{...view,values:weight?view.scores:view.values,previous:weight?view.oldScores:view.previous,compare}):undefined
+ clean=el?drawTrend(el,{...view,values:weight?view.scores:view.values,previous:weight?view.oldScores:view.previous,compare,weighted:weight}):undefined
 }
 function render(){
  if(!data)return
